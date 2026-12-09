@@ -7,7 +7,7 @@ import json
 from dataclasses import asdict, dataclass
 from typing import Literal
 
-RetrievalMode = Literal["vector", "hybrid"]
+RetrievalMode = Literal["dense", "fulltext", "hybrid"]
 ChunkerType = Literal["fixed", "heading"]
 
 DEFAULT_EMBEDDING_MODEL = "BAAI/bge-small-en-v1.5"
@@ -21,7 +21,9 @@ class PipelineConfig:
     chunk_size: int = 512
     chunk_overlap: int = 64
     top_k: int = 5
-    retrieval_mode: RetrievalMode = "vector"
+    retrieval_mode: RetrievalMode = "dense"
+    rrf_k: int = 60
+    hybrid_candidate_k: int = 20
     rerank: bool = False
     embedding_model: str = DEFAULT_EMBEDDING_MODEL
     llm_model: str = "unselected"
@@ -37,8 +39,12 @@ class PipelineConfig:
             raise ValueError("chunk_overlap must be in [0, chunk_size)")
         if self.top_k <= 0:
             raise ValueError("top_k must be positive")
-        if self.retrieval_mode not in ("vector", "hybrid"):
+        if self.retrieval_mode not in ("dense", "fulltext", "hybrid"):
             raise ValueError(f"Unsupported retrieval_mode: {self.retrieval_mode!r}")
+        if self.rrf_k <= 0:
+            raise ValueError("rrf_k must be positive")
+        if self.hybrid_candidate_k <= 0:
+            raise ValueError("hybrid_candidate_k must be positive")
         if self.temperature != 0.0:
             raise ValueError("temperature must be 0.0 for deterministic experiment runs")
         if not (0.0 < self.span_overlap_threshold <= 1.0):
