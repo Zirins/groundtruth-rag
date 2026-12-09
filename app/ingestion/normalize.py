@@ -40,10 +40,19 @@ _SKIP_CLASS_TOKENS = frozenset({
 _HEADING_TAGS = {"h1": 1, "h2": 2, "h3": 3, "h4": 4, "h5": 5, "h6": 6}
 _BLOCK_TAGS = frozenset({"p", "div", "section", "article", "blockquote", "pre", "ul", "ol", "dl", "dt", "dd"})
 
+_PAGE_NUM_RE = re.compile(
+    r"^(?:page\s+\d+(?:\s+of\s+\d+)?|[-–—]?\s*\d{1,3}\s*[-–—]?)$",
+    re.IGNORECASE,
+)
+_TOC_DOT_LEADER_RE = re.compile(r"\.{4,}\s*\d*\s*$")
+_LIST_START_RE = re.compile(r"^(?:[•\-*]\s+|\d{1,2}\.\s+|[ivx]{1,5}\.\s+|\([a-z0-9]{1,4}\)\s+)")
+_SECTION_HEADING_RE = re.compile(r"^(?:[IVX]+|[A-Z])\.\s+[A-Z]")
+_SENTENCE_END_RE = re.compile(r"[.!?][\"”’\)]*$")
 
-def _should_skip_attrs(tag: str, attrs: dict[str, str]) -> bool:
+
+def _should_skip_attrs(tag: str, attrs: dict[str, str], *, allow_button: bool = False) -> bool:
     if tag in _SKIP_TAGS:
-        return True
+        return not (allow_button and tag == "button")
     role = (attrs.get("role") or "").lower()
     aria_label = (attrs.get("aria-label") or "").lower()
     if role == "navigation" or "breadcrumb" in aria_label:
@@ -68,18 +77,35 @@ class _MainHtmlExtractor(HTMLParser):
         self.row_cells: list[str] = []
         self.in_cell = False
         self.cell_buf: list[str] = []
+        self.degree_row_stack: list[dict[str, object]] = []
+
+    def _active_degree_cell(self) -> dict[str, object] | None:
+        for frame in reversed(self.degree_row_stack):
+            if frame["in_cell"]:
+                return frame
+        return None
 
     def _emit(self, text: str) -> None:
-        if self.heading_level is not None:
+        active_cell = self._active_degree_cell()
+        if active_cell is not None:
+            active_cell["cell_buf"].append(text)  # type: ignore[union-attr]
+        elif self.heading_level is not None:
             self.heading_buf.append(text)
         elif self.in_cell:
             self.cell_buf.append(text)
         else:
             self.tokens.append(text)
 
+    def _flush_degree_cells(self, frame: dict[str, object]) -> None:
+        cells = [c for c in frame["cells"] if c]  # type: ignore[union-attr]
+        if cells:
+            self.tokens.append(" | ".join(cells) + "\n")
+        frame["cells"] = []
+
     def handle_starttag(self, tag: str, attrs_list: list[tuple[str, str | None]]) -> None:
         tag = tag.lower()
         attrs = {k.lower(): (v or "") for k, v in attrs_list}
+        classes = set((attrs.get("class") or "").lower().split())
 
         if self.has_main and not self.in_main:
             if tag == "main":
@@ -95,10 +121,37 @@ class _MainHtmlExtractor(HTMLParser):
                 self.skip_stack.append(tag)
             return
 
-        if _should_skip_attrs(tag, attrs):
+        allow_button = self._active_degree_cell() is not None
+        if _should_skip_attrs(tag, attrs, allow_button=allow_button):
             if tag not in _VOID_TAGS:
                 self.skip_stack.append(tag)
             return
+
+        if "degree-row" in classes:
+            self.degree_row_stack.append({
+                "depth": 1,
+                "cells": [],
+                "in_cell": False,
+                "cell_depth": 0,
+                "cell_buf": [],
+            })
+            return
+
+        if self.degree_row_stack:
+            top = self.degree_row_stack[-1]
+            if tag not in _VOID_TAGS:
+                top["depth"] = int(top["depth"]) + 1
+            if top["in_cell"]:
+                if tag not in _VOID_TAGS:
+                    top["cell_depth"] = int(top["cell_depth"]) + 1
+                return
+            if int(top["depth"]) == 2 and any(c.startswith("col-") for c in classes):
+                top["in_cell"] = True
+                top["cell_depth"] = 1
+                top["cell_buf"] = []
+                return
+            if "elective-group-details" in classes:
+                self._flush_degree_cells(top)
 
         if tag in _HEADING_TAGS:
             self._emit("\n\n")
@@ -131,6 +184,26 @@ class _MainHtmlExtractor(HTMLParser):
                     if popped == tag:
                         break
             return
+
+        if self.degree_row_stack:
+            top = self.degree_row_stack[-1]
+            if top["in_cell"]:
+                top["cell_depth"] = int(top["cell_depth"]) - 1
+                if int(top["cell_depth"]) <= 0:
+                    raw_cell = "".join(top["cell_buf"])  # type: ignore[arg-type]
+                    cell_text = " ".join(raw_cell.split())
+                    cell_text = re.sub(r"\s*\+$", "", cell_text).strip()
+                    top["cells"].append(cell_text)  # type: ignore[union-attr]
+                    top["in_cell"] = False
+                    top["cell_buf"] = []
+                top["depth"] = int(top["depth"]) - 1
+                return
+
+            top["depth"] = int(top["depth"]) - 1
+            if int(top["depth"]) <= 0:
+                self._flush_degree_cells(top)
+                self.degree_row_stack.pop()
+                return
 
         if tag in _HEADING_TAGS and self.heading_level is not None:
             heading_text = " ".join("".join(self.heading_buf).split())
@@ -186,10 +259,133 @@ def normalize_html(raw_html: str) -> str:
     parser.feed(raw_html)
     parser.close()
     raw_text = "".join(parser.tokens)
-    # Remove stray Drupal skip/UI lines if any survived outside nav
     raw_text = re.sub(r"(?m)^Skip to main content\s*$", "", raw_text)
     raw_text = re.sub(r"(?m)^Download as PDF\s*$", "", raw_text)
     return clean_text_deterministic(raw_text)
+
+
+def _is_pdf_heading(line: str, prev_line: str | None) -> bool:
+    alpha_count = sum(1 for ch in line if ch.isalpha())
+    if alpha_count >= 3 and line == line.upper() and not line.endswith(".") and len(line) <= 100:
+        return True
+    if _SECTION_HEADING_RE.match(line) and not _SENTENCE_END_RE.search(line) and len(line) <= 90:
+        return True
+    if (
+        len(line) <= 65
+        and alpha_count >= 3
+        and not re.search(r"[.,;?!:]$", line)
+        and line[0].isupper()
+        and (prev_line is None or bool(_SENTENCE_END_RE.search(prev_line)))
+    ):
+        words = line.split()
+        # Distinguish short title-case headings from wrapped lower/mixed fragments
+        if len(words) <= 9 and sum(1 for w in words if w[0].isupper()) >= max(1, len(words) // 2):
+            return True
+    return False
+
+
+def _merge_pdf_block(block: list[str]) -> list[str]:
+    if not block:
+        return []
+    max_len = max(len(line) for line in block)
+    short_cutoff = max(68, int(max_len * 0.78))
+
+    paragraphs: list[str] = []
+    buf = ""
+    prev_line: str | None = None
+    prev_was_heading = False
+
+    for line in block:
+        curr_is_heading = _is_pdf_heading(line, prev_line)
+        curr_is_list = bool(_LIST_START_RE.match(line))
+
+        should_break = (
+            not buf
+            or curr_is_heading
+            or curr_is_list
+            or prev_was_heading
+            or (
+                prev_line is not None
+                and bool(_SENTENCE_END_RE.search(prev_line))
+                and len(prev_line) < short_cutoff
+            )
+        )
+
+        if should_break:
+            if buf:
+                paragraphs.append(buf)
+            buf = line
+        elif buf.endswith("-") and line and line[0].isalnum():
+            buf = buf + line
+        else:
+            buf = buf + " " + line
+
+        prev_line = line
+        prev_was_heading = curr_is_heading
+
+    if buf:
+        paragraphs.append(buf)
+    return paragraphs
+
+
+def normalize_pdf_text(pages_text: list[str]) -> str:
+    """Normalize extracted PDF page texts: strip TOC/page numbers and unwrap paragraphs."""
+    cleaned_pages: list[str] = []
+    for raw_page in pages_text:
+        norm = clean_text_deterministic(raw_page)
+        if not norm:
+            continue
+        lines = norm.split("\n")
+        kept: list[str] = []
+        had_toc_dot_leader = False
+        for line in lines:
+            if not line:
+                kept.append("")
+                continue
+            if _PAGE_NUM_RE.match(line):
+                continue
+            if _TOC_DOT_LEADER_RE.search(line):
+                had_toc_dot_leader = True
+                continue
+            kept.append(line)
+
+        if had_toc_dot_leader:
+            kept = [ln for ln in kept if ln.upper() != "TABLE OF CONTENTS"]
+
+        page_text = "\n".join(kept).strip()
+        if page_text:
+            cleaned_pages.append(page_text)
+
+    # Combine pages, joining mid-sentence page breaks without creating artificial paragraph breaks
+    combined_lines: list[str] = []
+    for page in cleaned_pages:
+        page_lines = page.split("\n")
+        if combined_lines:
+            last_non_empty = next((ln for ln in reversed(combined_lines) if ln), "")
+            if last_non_empty and (
+                _SENTENCE_END_RE.search(last_non_empty) or _is_pdf_heading(last_non_empty, None)
+            ):
+                combined_lines.append("")
+        combined_lines.extend(page_lines)
+
+    # Split into contiguous non-blank blocks and unwrap lines within paragraphs
+    blocks: list[list[str]] = []
+    current_block: list[str] = []
+    for line in combined_lines:
+        if not line:
+            if current_block:
+                blocks.append(current_block)
+                current_block = []
+        else:
+            current_block.append(line)
+    if current_block:
+        blocks.append(current_block)
+
+    paragraphs: list[str] = []
+    for block in blocks:
+        paragraphs.extend(_merge_pdf_block(block))
+
+    return clean_text_deterministic("\n\n".join(paragraphs))
 
 
 def normalize_pdf(pdf_path: Path) -> tuple[str, list[str]]:
@@ -201,13 +397,10 @@ def normalize_pdf(pdf_path: Path) -> tuple[str, list[str]]:
     warnings: list[str] = []
     for page_num, page in enumerate(reader.pages, start=1):
         txt = page.extract_text() or ""
-        cleaned_page = clean_text_deterministic(txt).strip()
-        if not cleaned_page:
+        if not clean_text_deterministic(txt).strip():
             warnings.append(f"empty text on page {page_num}")
-        else:
-            pages.append(cleaned_page)
-    combined = clean_text_deterministic("\n\n".join(pages))
-    return combined, warnings
+        pages.append(txt)
+    return normalize_pdf_text(pages), warnings
 
 
 def sha256_text(text: str) -> str:
