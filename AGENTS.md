@@ -30,3 +30,13 @@ Run lint:
 ```powershell
 ruff check .
 ```
+
+Run local labeling UI (`127.0.0.1` only):
+```powershell
+python scripts/label_tool.py
+```
+
+Validate gold dataset:
+```powershell
+python scripts/validate_gold.py
+```
