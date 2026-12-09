@@ -16,6 +16,21 @@ DEFAULT_MANIFEST_PATH = ROOT_DIR / "data" / "manifest.json"
 
 _SHA256_RE = re.compile(r"^[0-9a-f]{64}$")
 _VALID_SPLITS = frozenset({"dev", "test"})
+ANSWERABLE_CATEGORIES = frozenset({
+    "single_fact",
+    "table_lookup",
+    "overlap_dup",
+    "ug_vs_grad",
+    "multi_passage",
+})
+UNANSWERABLE_CATEGORIES = frozenset({
+    "unanswerable_near_miss",
+    "unanswerable_out_of_scope",
+})
+ALL_CATEGORIES = ANSWERABLE_CATEGORIES | UNANSWERABLE_CATEGORIES
+MAX_REFERENCE_ANSWER_WORDS = 40
+_PASTE_CHAR_THRESHOLD = 60
+_PASTE_WORD_WINDOW = 12
 _FORBIDDEN_ROW_KEYS = frozenset({"gold_passage", "passage", "passage_text"})
 _FORBIDDEN_SPAN_KEYS = frozenset({"text", "passage", "passage_text"})
 
@@ -26,6 +41,100 @@ class GoldValidationError(ValueError):
 
 def _sha256_utf8(text: str) -> str:
     return hashlib.sha256(text.encode("utf-8")).hexdigest()
+
+
+def _collapse_ws_lower(text: str) -> str:
+    return " ".join(text.split()).lower()
+
+
+def _load_verified_doc(
+    doc_id: str,
+    *,
+    ctx: str,
+    doc_hashes: dict[str, str],
+    processed_dir: Path,
+    doc_cache: dict[str, str],
+) -> str:
+    if doc_id not in doc_hashes:
+        raise GoldValidationError(f"{ctx}: doc_id {doc_id!r} not found in manifest")
+    if doc_id not in doc_cache:
+        doc_path = processed_dir / f"{doc_id}.txt"
+        if not doc_path.exists():
+            raise GoldValidationError(f"{ctx}: missing normalized file {doc_path}")
+        doc_text = doc_path.read_text(encoding="utf-8")
+        actual_doc_hash = _sha256_utf8(doc_text)
+        expected_doc_hash = doc_hashes[doc_id]
+        if actual_doc_hash != expected_doc_hash:
+            raise GoldValidationError(
+                f"{ctx}: normalized file {doc_path} hash mismatch vs manifest "
+                f"(expected {expected_doc_hash}, got {actual_doc_hash})"
+            )
+        doc_cache[doc_id] = doc_text
+    return doc_cache[doc_id]
+
+
+def _validate_reference_answer(
+    reference_answer: object,
+    *,
+    answerable: bool,
+    ctx: str,
+    doc_hashes: dict[str, str],
+    processed_dir: Path,
+    doc_cache: dict[str, str],
+    norm_doc_cache: dict[str, str],
+) -> None:
+    if not isinstance(reference_answer, str):
+        raise GoldValidationError(f"{ctx}: 'reference_answer' must be a string")
+
+    if not answerable:
+        if reference_answer != "":
+            raise GoldValidationError(
+                f"{ctx}: unanswerable question must have empty reference_answer"
+            )
+        return
+
+    if not reference_answer.strip():
+        raise GoldValidationError(f"{ctx}: answerable question requires non-empty reference_answer")
+
+    words = reference_answer.split()
+    if len(words) > MAX_REFERENCE_ANSWER_WORDS:
+        raise GoldValidationError(
+            f"{ctx}: reference_answer exceeds {MAX_REFERENCE_ANSWER_WORDS} words (got {len(words)})"
+        )
+
+    # Load all corpus docs to guard against pasting a passage verbatim into reference_answer
+    for doc_id in doc_hashes:
+        if doc_id not in norm_doc_cache:
+            doc_path = processed_dir / f"{doc_id}.txt"
+            if not doc_path.exists():
+                continue
+            raw_doc = _load_verified_doc(
+                doc_id,
+                ctx=ctx,
+                doc_hashes=doc_hashes,
+                processed_dir=processed_dir,
+                doc_cache=doc_cache,
+            )
+            norm_doc_cache[doc_id] = _collapse_ws_lower(raw_doc)
+
+    ref_norm = _collapse_ws_lower(reference_answer)
+    ref_words = ref_norm.split()
+    windows = [
+        " ".join(ref_words[i : i + _PASTE_WORD_WINDOW])
+        for i in range(max(0, len(ref_words) - _PASTE_WORD_WINDOW + 1))
+    ]
+
+    for doc_id, doc_norm in norm_doc_cache.items():
+        if len(ref_norm) >= _PASTE_CHAR_THRESHOLD and ref_norm in doc_norm:
+            raise GoldValidationError(
+                f"{ctx}: reference_answer looks like a pasted passage from {doc_id}"
+            )
+        for window in windows:
+            if window in doc_norm:
+                raise GoldValidationError(
+                    f"{ctx}: reference_answer matches a long ({_PASTE_WORD_WINDOW}+ word) "
+                    f"substring of {doc_id}"
+                )
 
 
 def _validate_span_entry(
@@ -52,6 +161,7 @@ def _validate_span_entry(
     char_start = span["char_start"]
     char_end = span["char_end"]
     text_hash = span["text_hash"]
+    group = span.get("group", 0)
 
     if not isinstance(doc_id, str) or not doc_id:
         raise GoldValidationError(f"{ctx}: invalid doc_id {doc_id!r}")
@@ -59,27 +169,18 @@ def _validate_span_entry(
         raise GoldValidationError(f"{ctx}: char_start must be an int")
     if isinstance(char_end, bool) or not isinstance(char_end, int):
         raise GoldValidationError(f"{ctx}: char_end must be an int")
+    if isinstance(group, bool) or not isinstance(group, int) or group < 0:
+        raise GoldValidationError(f"{ctx}: group must be a non-negative int, got {group!r}")
     if not isinstance(text_hash, str) or not _SHA256_RE.match(text_hash):
         raise GoldValidationError(f"{ctx}: text_hash must be a 64-char lowercase hex sha256")
 
-    if doc_id not in doc_hashes:
-        raise GoldValidationError(f"{ctx}: doc_id {doc_id!r} not found in manifest")
-
-    if doc_id not in doc_cache:
-        doc_path = processed_dir / f"{doc_id}.txt"
-        if not doc_path.exists():
-            raise GoldValidationError(f"{ctx}: missing normalized file {doc_path}")
-        doc_text = doc_path.read_text(encoding="utf-8")
-        actual_doc_hash = _sha256_utf8(doc_text)
-        expected_doc_hash = doc_hashes[doc_id]
-        if actual_doc_hash != expected_doc_hash:
-            raise GoldValidationError(
-                f"{ctx}: normalized file {doc_path} hash mismatch vs manifest "
-                f"(expected {expected_doc_hash}, got {actual_doc_hash})"
-            )
-        doc_cache[doc_id] = doc_text
-
-    doc_text = doc_cache[doc_id]
+    doc_text = _load_verified_doc(
+        doc_id,
+        ctx=ctx,
+        doc_hashes=doc_hashes,
+        processed_dir=processed_dir,
+        doc_cache=doc_cache,
+    )
     if char_start < 0 or char_end <= char_start or char_end > len(doc_text):
         raise GoldValidationError(
             f"{ctx}: invalid offset range [{char_start}, {char_end}) for {doc_id} (len={len(doc_text)})"
@@ -120,6 +221,7 @@ def validate_dataset(
     jsonl_files = sorted(dataset_dir.glob("*.jsonl"))
     seen_ids: set[str] = set()
     doc_cache: dict[str, str] = {}
+    norm_doc_cache: dict[str, str] = {}
     row_count = 0
     span_count = 0
 
@@ -160,6 +262,32 @@ def validate_dataset(
             answerable = row.get("answerable")
             if not isinstance(answerable, bool):
                 raise GoldValidationError(f"{ctx}: 'answerable' must be a boolean")
+
+            category = row.get("category")
+            if category not in ALL_CATEGORIES:
+                raise GoldValidationError(
+                    f"{ctx}: invalid 'category' {category!r}; expected one of {sorted(ALL_CATEGORIES)}"
+                )
+            if answerable and category not in ANSWERABLE_CATEGORIES:
+                raise GoldValidationError(
+                    f"{ctx}: category {category!r} requires answerable=false"
+                )
+            if not answerable and category not in UNANSWERABLE_CATEGORIES:
+                raise GoldValidationError(
+                    f"{ctx}: category {category!r} requires answerable=true"
+                )
+
+            if "reference_answer" not in row:
+                raise GoldValidationError(f"{ctx}: missing required 'reference_answer'")
+            _validate_reference_answer(
+                row["reference_answer"],
+                answerable=answerable,
+                ctx=ctx,
+                doc_hashes=doc_hashes,
+                processed_dir=processed_dir,
+                doc_cache=doc_cache,
+                norm_doc_cache=norm_doc_cache,
+            )
 
             split = row.get("split")
             if split not in _VALID_SPLITS:

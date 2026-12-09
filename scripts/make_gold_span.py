@@ -1,4 +1,4 @@
-"""Compute a deterministic (doc_id, char_start, char_end, text_hash) gold span entry."""
+"""Compute a deterministic (doc_id, char_start, char_end, text_hash, group) gold span entry."""
 
 from __future__ import annotations
 
@@ -16,10 +16,13 @@ def find_gold_span(
     doc_id: str,
     span: str,
     processed_dir: Path = DEFAULT_PROCESSED_DIR,
+    group: int = 0,
 ) -> dict[str, object]:
     """Locate an unambiguous span in normalized text and return its offset+hash dict."""
     if not doc_id or "/" in doc_id or "\\" in doc_id:
         raise ValueError(f"Invalid doc_id: {doc_id!r}")
+    if isinstance(group, bool) or not isinstance(group, int) or group < 0:
+        raise ValueError(f"group must be a non-negative integer, got {group!r}")
 
     normalized_span = span.replace("\r\n", "\n").replace("\r", "\n")
     if not normalized_span:
@@ -56,6 +59,7 @@ def find_gold_span(
         "char_start": char_start,
         "char_end": char_end,
         "text_hash": text_hash,
+        "group": group,
     }
 
 
@@ -66,6 +70,12 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--doc-id", required=True, help="Document ID (without .txt)")
     parser.add_argument("--span", default=None, help="Exact text span copied from data/processed/<doc_id>.txt")
     parser.add_argument("--span-file", type=Path, default=None, help="Optional UTF-8 file containing the span")
+    parser.add_argument(
+        "--group",
+        type=int,
+        default=0,
+        help="Span group index (default: 0; same group = AND, different groups = OR)",
+    )
     parser.add_argument(
         "--processed-dir",
         type=Path,
@@ -86,7 +96,12 @@ def main(argv: list[str] | None = None) -> int:
         span_text = sys.stdin.read()
 
     try:
-        entry = find_gold_span(args.doc_id, span_text, processed_dir=args.processed_dir)
+        entry = find_gold_span(
+            args.doc_id,
+            span_text,
+            processed_dir=args.processed_dir,
+            group=args.group,
+        )
     except (FileNotFoundError, ValueError) as exc:
         print(f"Error: {exc}", file=sys.stderr)
         return 1
