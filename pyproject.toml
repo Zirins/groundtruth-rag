@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "groundtruth-rag"
+version = "0.1.0"
+description = "Evaluation-driven RAG system over public academic policies"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "pypdf==6.21.4",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest==9.2.0",
+    "ruff==0.17.5",
+]
+
+[tool.setuptools.packages.find]
+include = ["app*", "evals*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

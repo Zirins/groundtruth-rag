@@ -14,8 +14,8 @@ jobs:
         with:
           python-version: "3.13"
 
-      - name: Install lint and test tools
-        run: python -m pip install --no-cache-dir pytest==9.2.0 ruff==0.17.5
+      - name: Install pinned dependencies and dev tools
+        run: python -m pip install --no-cache-dir -e ".[dev]"
 
       - name: Lint
         run: ruff check .
