@@ -5,6 +5,8 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+import time
+from collections.abc import Callable
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
@@ -124,6 +126,7 @@ class GeminiClient:
         max_calls: int | None = None,
         client: Any | None = None,
         env_path: Path | None = None,
+        sleeper: Callable[[float], None] = time.sleep,
     ) -> None:
         if max_calls is None:
             if env_path is not None:
@@ -140,6 +143,7 @@ class GeminiClient:
         self.max_calls = max_calls
         self._client = client
         self._env_path = env_path
+        self._sleep = sleeper
         self.live_calls = 0
 
     def generate(self, prompt: str) -> Generation:
@@ -152,11 +156,7 @@ class GeminiClient:
             raise LlmCallCapExceeded(
                 f"Refusing live LLM call {self.live_calls + 1}; MAX_LLM_CALLS={self.max_calls}"
             )
-        response = self._client_or_create().models.generate_content(
-            model=self.model,
-            contents=prompt,
-            config=_generate_config(),
-        )
+        response = self._generate_with_retries(prompt)
         self.live_calls += 1
         abstained, answer, citations, model_version = _parse_generation(
             response, requested_model=self.model
@@ -171,6 +171,24 @@ class GeminiClient:
         )
         self._write_cache(key, generation)
         return generation
+
+    def _generate_with_retries(self, prompt: str) -> Any:
+        """Retry 429/500/503. Failed attempts are not cached and do not spend the call cap."""
+        delay = 2.0
+        for attempt in range(6):
+            try:
+                return self._client_or_create().models.generate_content(
+                    model=self.model,
+                    contents=prompt,
+                    config=_generate_config(),
+                )
+            except Exception as exc:
+                code = getattr(exc, "code", None)
+                if code not in (429, 500, 503) or attempt == 5:
+                    raise
+                self._sleep(delay)
+                delay *= 2
+        raise RuntimeError("LLM retry loop exited without a response")
 
     def _client_or_create(self) -> Any:
         if self._client is not None:

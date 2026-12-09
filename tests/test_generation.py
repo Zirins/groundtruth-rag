@@ -101,6 +101,38 @@ def test_live_call_is_cached_and_uses_temperature_zero(tmp_path: Path) -> None:
     assert client.live_calls == 1
 
 
+def test_transient_503_is_retried_without_spending_the_failed_attempt(tmp_path: Path) -> None:
+    models = _FakeModels({"abstained": True, "answer": "Not in the chunks.", "citations": []})
+    real_generate = models.generate_content
+    state = {"calls": 0}
+
+    def flaky_generate(*, model: str, contents: str, config: dict[str, object]) -> SimpleNamespace:
+        state["calls"] += 1
+        if state["calls"] == 1:
+            raise SimpleNamespaceError(503)
+        return real_generate(model=model, contents=contents, config=config)
+
+    models.generate_content = flaky_generate  # type: ignore[method-assign]
+    slept: list[float] = []
+    client = GeminiClient(
+        model=DEFAULT_LLM_MODEL,
+        cache_dir=tmp_path,
+        max_calls=1,
+        client=SimpleNamespace(models=models),
+        sleeper=slept.append,
+    )
+    result = client.generate("prompt-a")
+    assert result.abstained is True
+    assert client.live_calls == 1
+    assert slept == [2.0]
+
+
+class SimpleNamespaceError(Exception):
+    def __init__(self, code: int) -> None:
+        super().__init__(f"status {code}")
+        self.code = code
+
+
 def test_call_cap_blocks_a_new_request_but_not_a_cache_hit(tmp_path: Path) -> None:
     models = _FakeModels({"abstained": True, "answer": "Not in the chunks.", "citations": []})
     client = GeminiClient(
