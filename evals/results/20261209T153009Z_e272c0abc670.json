@@ -1,0 +1,1710 @@
+{
+  "timestamp": "2026-12-09T15:30:09+00:00",
+  "git_commit": "0b55ae4",
+  "split": "dev",
+  "dataset_hash": "a249a506cd7c59236a7e8c5ffb666b81252e8ac44bde51e575a38614331a34f9",
+  "normalizer_version": "1.0.1",
+  "config_hash": "e272c0abc670",
+  "index_config_id": "80b3f19ea8b8",
+  "chunker": "fixed",
+  "retrieval_mode": "hybrid",
+  "embedding_model": "BAAI/bge-small-en-v1.5",
+  "top_k": 5,
+  "config": {
+    "chunker": "fixed",
+    "chunk_size": 512,
+    "chunk_overlap": 64,
+    "top_k": 5,
+    "retrieval_mode": "hybrid",
+    "rrf_k": 60,
+    "hybrid_candidate_k": 20,
+    "rerank": false,
+    "embedding_model": "BAAI/bge-small-en-v1.5",
+    "llm_model": "unselected",
+    "temperature": 0.0,
+    "span_overlap_threshold": 0.8
+  },
+  "metrics": {
+    "answerable_count": 18,
+    "unanswerable_count": 13,
+    "recall": {
+      "recall@1": {
+        "hits": 4,
+        "total": 18,
+        "rate": 0.2222
+      },
+      "recall@3": {
+        "hits": 5,
+        "total": 18,
+        "rate": 0.2778
+      },
+      "recall@5": {
+        "hits": 5,
+        "total": 18,
+        "rate": 0.2778
+      }
+    },
+    "mrr": 0.25,
+    "top1_score": {
+      "answerable": {
+        "n": 18,
+        "total": 18,
+        "mean": 0.03123
+      },
+      "unanswerable": {
+        "n": 13,
+        "total": 13,
+        "mean": 0.029795
+      }
+    },
+    "by_category": {
+      "multi_passage": {
+        "answerable": true,
+        "n": 7,
+        "recall": {
+          "recall@1": {
+            "hits": 1,
+            "total": 7,
+            "rate": 0.1429
+          },
+          "recall@3": {
+            "hits": 1,
+            "total": 7,
+            "rate": 0.1429
+          },
+          "recall@5": {
+            "hits": 1,
+            "total": 7,
+            "rate": 0.1429
+          }
+        },
+        "mrr": 0.1429,
+        "top1_score": {
+          "n": 7,
+          "total": 7,
+          "mean": 0.029765
+        }
+      },
+      "overlap_dup": {
+        "answerable": true,
+        "n": 6,
+        "recall": {
+          "recall@1": {
+            "hits": 2,
+            "total": 6,
+            "rate": 0.3333
+          },
+          "recall@3": {
+            "hits": 2,
+            "total": 6,
+            "rate": 0.3333
+          },
+          "recall@5": {
+            "hits": 2,
+            "total": 6,
+            "rate": 0.3333
+          }
+        },
+        "mrr": 0.3333,
+        "top1_score": {
+          "n": 6,
+          "total": 6,
+          "mean": 0.032023
+        }
+      },
+      "single_fact": {
+        "answerable": true,
+        "n": 4,
+        "recall": {
+          "recall@1": {
+            "hits": 1,
+            "total": 4,
+            "rate": 0.25
+          },
+          "recall@3": {
+            "hits": 2,
+            "total": 4,
+            "rate": 0.5
+          },
+          "recall@5": {
+            "hits": 2,
+            "total": 4,
+            "rate": 0.5
+          }
+        },
+        "mrr": 0.375,
+        "top1_score": {
+          "n": 4,
+          "total": 4,
+          "mean": 0.03228
+        }
+      },
+      "ug_vs_grad": {
+        "answerable": true,
+        "n": 1,
+        "recall": {
+          "recall@1": {
+            "hits": 0,
+            "total": 1,
+            "rate": 0.0
+          },
+          "recall@3": {
+            "hits": 0,
+            "total": 1,
+            "rate": 0.0
+          },
+          "recall@5": {
+            "hits": 0,
+            "total": 1,
+            "rate": 0.0
+          }
+        },
+        "mrr": 0.0,
+        "top1_score": {
+          "n": 1,
+          "total": 1,
+          "mean": 0.032522
+        }
+      },
+      "unanswerable_near_miss": {
+        "answerable": false,
+        "n": 9,
+        "top1_score": {
+          "n": 9,
+          "total": 9,
+          "mean": 0.029553
+        }
+      },
+      "unanswerable_out_of_scope": {
+        "answerable": false,
+        "n": 4,
+        "top1_score": {
+          "n": 4,
+          "total": 4,
+          "mean": 0.030341
+        }
+      }
+    }
+  },
+  "results": [
+    {
+      "id": "q001",
+      "answerable": true,
+      "category": "multi_passage",
+      "top1_score": 0.016393,
+      "first_hit_rank": null,
+      "retrieved": [
+        {
+          "chunk_id": 170,
+          "doc_id": "wpi_reg_ib_credit",
+          "ordinal": 3,
+          "char_start": 1335,
+          "char_end": 1839,
+          "score": 0.016393
+        },
+        {
+          "chunk_id": 465,
+          "doc_id": "ug_combined_bachelormasters",
+          "ordinal": 7,
+          "char_start": 3099,
+          "char_end": 3609,
+          "score": 0.016393
+        },
+        {
+          "chunk_id": 169,
+          "doc_id": "wpi_reg_ib_credit",
+          "ordinal": 2,
+          "char_start": 887,
+          "char_end": 1399,
+          "score": 0.016129
+        },
+        {
+          "chunk_id": 1054,
+          "doc_id": "grad_cs_ms",
+          "ordinal": 0,
+          "char_start": 0,
+          "char_end": 510,
+          "score": 0.016129
+        },
+        {
+          "chunk_id": 35,
+          "doc_id": "wpi_reg_ap_credit",
+          "ordinal": 3,
+          "char_start": 1333,
+          "char_end": 1844,
+          "score": 0.015873
+        }
+      ]
+    },
+    {
+      "id": "q002",
+      "answerable": true,
+      "category": "multi_passage",
+      "top1_score": 0.032787,
+      "first_hit_rank": null,
+      "retrieved": [
+        {
+          "chunk_id": 1051,
+          "doc_id": "grad_cs_bsmcs",
+          "ordinal": 4,
+          "char_start": 1788,
+          "char_end": 2296,
+          "score": 0.032787
+        },
+        {
+          "chunk_id": 1049,
+          "doc_id": "grad_cs_bsmcs",
+          "ordinal": 2,
+          "char_start": 894,
+          "char_end": 1403,
+          "score": 0.032002
+        },
+        {
+          "chunk_id": 917,
+          "doc_id": "grad_degree_cert_req",
+          "ordinal": 18,
+          "char_start": 8016,
+          "char_end": 8524,
+          "score": 0.031754
+        },
+        {
+          "chunk_id": 1050,
+          "doc_id": "grad_cs_bsmcs",
+          "ordinal": 3,
+          "char_start": 1339,
+          "char_end": 1851,
+          "score": 0.03055
+        },
+        {
+          "chunk_id": 1048,
+          "doc_id": "grad_cs_bsmcs",
+          "ordinal": 1,
+          "char_start": 448,
+          "char_end": 958,
+          "score": 0.030536
+        }
+      ]
+    },
+    {
+      "id": "q003",
+      "answerable": true,
+      "category": "multi_passage",
+      "top1_score": 0.031319,
+      "first_hit_rank": null,
+      "retrieved": [
+        {
+          "chunk_id": 1068,
+          "doc_id": "grad_cs_ms_security",
+          "ordinal": 0,
+          "char_start": 0,
+          "char_end": 511,
+          "score": 0.031319
+        },
+        {
+          "chunk_id": 1137,
+          "doc_id": "grad_cs_cert",
+          "ordinal": 10,
+          "char_start": 4441,
+          "char_end": 4951,
+          "score": 0.03101
+        },
+        {
+          "chunk_id": 1128,
+          "doc_id": "grad_cs_cert",
+          "ordinal": 1,
+          "char_start": 443,
+          "char_end": 951,
+          "score": 0.030777
+        },
+        {
+          "chunk_id": 1071,
+          "doc_id": "grad_cs_ms_security",
+          "ordinal": 3,
+          "char_start": 1332,
+          "char_end": 1843,
+          "score": 0.030579
+        },
+        {
+          "chunk_id": 1078,
+          "doc_id": "grad_cs_ms_security",
+          "ordinal": 10,
+          "char_start": 4432,
+          "char_end": 4943,
+          "score": 0.02748
+        }
+      ]
+    },
+    {
+      "id": "q004",
+      "answerable": false,
+      "category": "unanswerable_near_miss",
+      "top1_score": 0.03101,
+      "first_hit_rank": null,
+      "retrieved": [
+        {
+          "chunk_id": 282,
+          "doc_id": "wpi_conduct_2026_2027_pdf",
+          "ordinal": 5,
+          "char_start": 2221,
+          "char_end": 2731,
+          "score": 0.03101
+        },
+        {
+          "chunk_id": 311,
+          "doc_id": "wpi_conduct_2026_2027_pdf",
+          "ordinal": 34,
+          "char_start": 15138,
+          "char_end": 15649,
+          "score": 0.030622
+        },
+        {
+          "chunk_id": 568,
+          "doc_id": "ug_wellness_pe_req",
+          "ordinal": 1,
+          "char_start": 443,
+          "char_end": 945,
+          "score": 0.028893
+        },
+        {
+          "chunk_id": 380,
+          "doc_id": "wpi_conduct_2026_2027_pdf",
+          "ordinal": 103,
+          "char_start": 45792,
+          "char_end": 46297,
+          "score": 0.026501
+        },
+        {
+          "chunk_id": 421,
+          "doc_id": "ug_wpi_degree_requirements",
+          "ordinal": 14,
+          "char_start": 6224,
+          "char_end": 6329,
+          "score": 0.025316
+        }
+      ]
+    },
+    {
+      "id": "q005",
+      "answerable": true,
+      "category": "overlap_dup",
+      "top1_score": 0.030798,
+      "first_hit_rank": null,
+      "retrieved": [
+        {
+          "chunk_id": 729,
+          "doc_id": "ug_registration",
+          "ordinal": 2,
+          "char_start": 894,
+          "char_end": 1405,
+          "score": 0.030798
+        },
+        {
+          "chunk_id": 527,
+          "doc_id": "ug_humanities_arts_req",
+          "ordinal": 29,
+          "char_start": 12897,
+          "char_end": 13405,
+          "score": 0.029828
+        },
+        {
+          "chunk_id": 819,
+          "doc_id": "ug_engineering_dist_areas",
+          "ordinal": 3,
+          "char_start": 1334,
+          "char_end": 1837,
+          "score": 0.016393
+        },
+        {
+          "chunk_id": 969,
+          "doc_id": "grad_enrollment_registration",
+          "ordinal": 34,
+          "char_start": 15121,
+          "char_end": 15629,
+          "score": 0.016393
+        },
+        {
+          "chunk_id": 1093,
+          "doc_id": "grad_cs_mcs",
+          "ordinal": 12,
+          "char_start": 5346,
+          "char_end": 5658,
+          "score": 0.016129
+        }
+      ]
+    },
+    {
+      "id": "q006",
+      "answerable": false,
+      "category": "unanswerable_near_miss",
+      "top1_score": 0.031545,
+      "first_hit_rank": null,
+      "retrieved": [
+        {
+          "chunk_id": 496,
+          "doc_id": "ug_global_projects_program",
+          "ordinal": 3,
+          "char_start": 1339,
+          "char_end": 1850,
+          "score": 0.031545
+        },
+        {
+          "chunk_id": 552,
+          "doc_id": "ug_humanities_arts_req",
+          "ordinal": 54,
+          "char_start": 24003,
+          "char_end": 24511,
+          "score": 0.029199
+        },
+        {
+          "chunk_id": 377,
+          "doc_id": "wpi_conduct_2026_2027_pdf",
+          "ordinal": 100,
+          "char_start": 44459,
+          "char_end": 44971,
+          "score": 0.029031
+        },
+        {
+          "chunk_id": 619,
+          "doc_id": "ug_projects_research",
+          "ordinal": 34,
+          "char_start": 15150,
+          "char_end": 15662,
+          "score": 0.026743
+        },
+        {
+          "chunk_id": 245,
+          "doc_id": "wpi_reg_withdrawal_leave",
+          "ordinal": 17,
+          "char_start": 7535,
+          "char_end": 7830,
+          "score": 0.026172
+        }
+      ]
+    },
+    {
+      "id": "q007",
+      "answerable": false,
+      "category": "unanswerable_out_of_scope",
+      "top1_score": 0.032787,
+      "first_hit_rank": null,
+      "retrieved": [
+        {
+          "chunk_id": 377,
+          "doc_id": "wpi_conduct_2026_2027_pdf",
+          "ordinal": 100,
+          "char_start": 44459,
+          "char_end": 44971,
+          "score": 0.032787
+        },
+        {
+          "chunk_id": 193,
+          "doc_id": "wpi_reg_returning_to_wpi",
+          "ordinal": 12,
+          "char_start": 5317,
+          "char_end": 5827,
+          "score": 0.029199
+        },
+        {
+          "chunk_id": 89,
+          "doc_id": "wpi_reg_ferpa",
+          "ordinal": 37,
+          "char_start": 16409,
+          "char_end": 16918,
+          "score": 0.028958
+        },
+        {
+          "chunk_id": 92,
+          "doc_id": "wpi_reg_ferpa",
+          "ordinal": 40,
+          "char_start": 17746,
+          "char_end": 18254,
+          "score": 0.026857
+        },
+        {
+          "chunk_id": 295,
+          "doc_id": "wpi_conduct_2026_2027_pdf",
+          "ordinal": 18,
+          "char_start": 8014,
+          "char_end": 8524,
+          "score": 0.016129
+        }
+      ]
+    },
+    {
+      "id": "q008",
+      "answerable": true,
+      "category": "multi_passage",
+      "top1_score": 0.032266,
+      "first_hit_rank": null,
+      "retrieved": [
+        {
+          "chunk_id": 828,
+          "doc_id": "ug_cs_major",
+          "ordinal": 6,
+          "char_start": 2658,
+          "char_end": 3164,
+          "score": 0.032266
+        },
+        {
+          "chunk_id": 1056,
+          "doc_id": "grad_cs_ms",
+          "ordinal": 2,
+          "char_start": 889,
+          "char_end": 1398,
+          "score": 0.02885
+        },
+        {
+          "chunk_id": 836,
+          "doc_id": "ug_cs_major",
+          "ordinal": 14,
+          "char_start": 6209,
+          "char_end": 6721,
+          "score": 0.027151
+        },
+        {
+          "chunk_id": 1127,
+          "doc_id": "grad_cs_cert",
+          "ordinal": 0,
+          "char_start": 0,
+          "char_end": 507,
+          "score": 0.026786
+        },
+        {
+          "chunk_id": 1049,
+          "doc_id": "grad_cs_bsmcs",
+          "ordinal": 2,
+          "char_start": 894,
+          "char_end": 1403,
+          "score": 0.016393
+        }
+      ]
+    },
+    {
+      "id": "q009",
+      "answerable": true,
+      "category": "single_fact",
+      "top1_score": 0.032787,
+      "first_hit_rank": 2,
+      "retrieved": [
+        {
+          "chunk_id": 828,
+          "doc_id": "ug_cs_major",
+          "ordinal": 6,
+          "char_start": 2658,
+          "char_end": 3164,
+          "score": 0.032787
+        },
+        {
+          "chunk_id": 839,
+          "doc_id": "ug_cs_major",
+          "ordinal": 17,
+          "char_start": 7549,
+          "char_end": 8059,
+          "score": 0.032002
+        },
+        {
+          "chunk_id": 829,
+          "doc_id": "ug_cs_major",
+          "ordinal": 7,
+          "char_start": 3100,
+          "char_end": 3606,
+          "score": 0.03055
+        },
+        {
+          "chunk_id": 896,
+          "doc_id": "ug_cs_minor",
+          "ordinal": 0,
+          "char_start": 0,
+          "char_end": 506,
+          "score": 0.030536
+        },
+        {
+          "chunk_id": 820,
+          "doc_id": "ug_engineering_dist_areas",
+          "ordinal": 4,
+          "char_start": 1773,
+          "char_end": 2285,
+          "score": 0.029643
+        }
+      ]
+    },
+    {
+      "id": "q010",
+      "answerable": true,
+      "category": "single_fact",
+      "top1_score": 0.032522,
+      "first_hit_rank": null,
+      "retrieved": [
+        {
+          "chunk_id": 828,
+          "doc_id": "ug_cs_major",
+          "ordinal": 6,
+          "char_start": 2658,
+          "char_end": 3164,
+          "score": 0.032522
+        },
+        {
+          "chunk_id": 896,
+          "doc_id": "ug_cs_minor",
+          "ordinal": 0,
+          "char_start": 0,
+          "char_end": 506,
+          "score": 0.032522
+        },
+        {
+          "chunk_id": 820,
+          "doc_id": "ug_engineering_dist_areas",
+          "ordinal": 4,
+          "char_start": 1773,
+          "char_end": 2285,
+          "score": 0.031025
+        },
+        {
+          "chunk_id": 829,
+          "doc_id": "ug_cs_major",
+          "ordinal": 7,
+          "char_start": 3100,
+          "char_end": 3606,
+          "score": 0.031025
+        },
+        {
+          "chunk_id": 415,
+          "doc_id": "ug_wpi_degree_requirements",
+          "ordinal": 8,
+          "char_start": 3554,
+          "char_end": 4065,
+          "score": 0.028986
+        }
+      ]
+    },
+    {
+      "id": "q011",
+      "answerable": true,
+      "category": "multi_passage",
+      "top1_score": 0.030282,
+      "first_hit_rank": null,
+      "retrieved": [
+        {
+          "chunk_id": 501,
+          "doc_id": "ug_humanities_arts_req",
+          "ordinal": 3,
+          "char_start": 1333,
+          "char_end": 1841,
+          "score": 0.030282
+        },
+        {
+          "chunk_id": 441,
+          "doc_id": "ug_degree_options",
+          "ordinal": 19,
+          "char_start": 8438,
+          "char_end": 8950,
+          "score": 0.03009
+        },
+        {
+          "chunk_id": 397,
+          "doc_id": "ug_the_wpi_plan",
+          "ordinal": 3,
+          "char_start": 1333,
+          "char_end": 1803,
+          "score": 0.029643
+        },
+        {
+          "chunk_id": 498,
+          "doc_id": "ug_humanities_arts_req",
+          "ordinal": 0,
+          "char_start": 0,
+          "char_end": 508,
+          "score": 0.029551
+        },
+        {
+          "chunk_id": 536,
+          "doc_id": "ug_humanities_arts_req",
+          "ordinal": 38,
+          "char_start": 16910,
+          "char_end": 17414,
+          "score": 0.028039
+        }
+      ]
+    },
+    {
+      "id": "q012",
+      "answerable": true,
+      "category": "multi_passage",
+      "top1_score": 0.032522,
+      "first_hit_rank": 1,
+      "retrieved": [
+        {
+          "chunk_id": 496,
+          "doc_id": "ug_global_projects_program",
+          "ordinal": 3,
+          "char_start": 1339,
+          "char_end": 1850,
+          "score": 0.032522
+        },
+        {
+          "chunk_id": 550,
+          "doc_id": "ug_humanities_arts_req",
+          "ordinal": 52,
+          "char_start": 23127,
+          "char_end": 23633,
+          "score": 0.03125
+        },
+        {
+          "chunk_id": 551,
+          "doc_id": "ug_humanities_arts_req",
+          "ordinal": 53,
+          "char_start": 23569,
+          "char_end": 24067,
+          "score": 0.030536
+        },
+        {
+          "chunk_id": 549,
+          "doc_id": "ug_humanities_arts_req",
+          "ordinal": 51,
+          "char_start": 22688,
+          "char_end": 23191,
+          "score": 0.029387
+        },
+        {
+          "chunk_id": 486,
+          "doc_id": "ug_mqp",
+          "ordinal": 4,
+          "char_start": 1776,
+          "char_end": 2282,
+          "score": 0.025833
+        }
+      ]
+    },
+    {
+      "id": "q013",
+      "answerable": false,
+      "category": "unanswerable_near_miss",
+      "top1_score": 0.016393,
+      "first_hit_rank": null,
+      "retrieved": [
+        {
+          "chunk_id": 445,
+          "doc_id": "ug_degree_options",
+          "ordinal": 23,
+          "char_start": 10226,
+          "char_end": 10736,
+          "score": 0.016393
+        },
+        {
+          "chunk_id": 883,
+          "doc_id": "ug_cs_major",
+          "ordinal": 61,
+          "char_start": 27121,
+          "char_end": 27629,
+          "score": 0.016393
+        },
+        {
+          "chunk_id": 446,
+          "doc_id": "ug_degree_options",
+          "ordinal": 24,
+          "char_start": 10672,
+          "char_end": 11178,
+          "score": 0.016129
+        },
+        {
+          "chunk_id": 1042,
+          "doc_id": "grad_cs_bsms",
+          "ordinal": 5,
+          "char_start": 2220,
+          "char_end": 2726,
+          "score": 0.016129
+        },
+        {
+          "chunk_id": 485,
+          "doc_id": "ug_mqp",
+          "ordinal": 3,
+          "char_start": 1330,
+          "char_end": 1840,
+          "score": 0.015873
+        }
+      ]
+    },
+    {
+      "id": "q014",
+      "answerable": true,
+      "category": "multi_passage",
+      "top1_score": 0.032787,
+      "first_hit_rank": null,
+      "retrieved": [
+        {
+          "chunk_id": 603,
+          "doc_id": "ug_projects_research",
+          "ordinal": 18,
+          "char_start": 8005,
+          "char_end": 8511,
+          "score": 0.032787
+        },
+        {
+          "chunk_id": 606,
+          "doc_id": "ug_projects_research",
+          "ordinal": 21,
+          "char_start": 9337,
+          "char_end": 9849,
+          "score": 0.032002
+        },
+        {
+          "chunk_id": 551,
+          "doc_id": "ug_humanities_arts_req",
+          "ordinal": 53,
+          "char_start": 23569,
+          "char_end": 24067,
+          "score": 0.030777
+        },
+        {
+          "chunk_id": 620,
+          "doc_id": "ug_projects_research",
+          "ordinal": 35,
+          "char_start": 15598,
+          "char_end": 16103,
+          "score": 0.029324
+        },
+        {
+          "chunk_id": 418,
+          "doc_id": "ug_wpi_degree_requirements",
+          "ordinal": 11,
+          "char_start": 4886,
+          "char_end": 5395,
+          "score": 0.026145
+        }
+      ]
+    },
+    {
+      "id": "q015",
+      "answerable": true,
+      "category": "overlap_dup",
+      "top1_score": 0.032266,
+      "first_hit_rank": null,
+      "retrieved": [
+        {
+          "chunk_id": 165,
+          "doc_id": "wpi_reg_grade_system",
+          "ordinal": 19,
+          "char_start": 8468,
+          "char_end": 8976,
+          "score": 0.032266
+        },
+        {
+          "chunk_id": 637,
+          "doc_id": "ug_grading_policies",
+          "ordinal": 2,
+          "char_start": 896,
+          "char_end": 1408,
+          "score": 0.030622
+        },
+        {
+          "chunk_id": 8,
+          "doc_id": "wpi_reg_academic_standing",
+          "ordinal": 1,
+          "char_start": 449,
+          "char_end": 961,
+          "score": 0.03031
+        },
+        {
+          "chunk_id": 148,
+          "doc_id": "wpi_reg_grade_system",
+          "ordinal": 2,
+          "char_start": 894,
+          "char_end": 1406,
+          "score": 0.03031
+        },
+        {
+          "chunk_id": 9,
+          "doc_id": "wpi_reg_academic_standing",
+          "ordinal": 2,
+          "char_start": 898,
+          "char_end": 1408,
+          "score": 0.030303
+        }
+      ]
+    },
+    {
+      "id": "q016",
+      "answerable": true,
+      "category": "overlap_dup",
+      "top1_score": 0.032522,
+      "first_hit_rank": 1,
+      "retrieved": [
+        {
+          "chunk_id": 729,
+          "doc_id": "ug_registration",
+          "ordinal": 2,
+          "char_start": 894,
+          "char_end": 1405,
+          "score": 0.032522
+        },
+        {
+          "chunk_id": 976,
+          "doc_id": "grad_enrollment_registration",
+          "ordinal": 41,
+          "char_start": 18238,
+          "char_end": 18747,
+          "score": 0.032266
+        },
+        {
+          "chunk_id": 977,
+          "doc_id": "grad_enrollment_registration",
+          "ordinal": 42,
+          "char_start": 18684,
+          "char_end": 19193,
+          "score": 0.032002
+        },
+        {
+          "chunk_id": 728,
+          "doc_id": "ug_registration",
+          "ordinal": 1,
+          "char_start": 448,
+          "char_end": 958,
+          "score": 0.03125
+        },
+        {
+          "chunk_id": 730,
+          "doc_id": "ug_registration",
+          "ordinal": 3,
+          "char_start": 1341,
+          "char_end": 1848,
+          "score": 0.03009
+        }
+      ]
+    },
+    {
+      "id": "q017",
+      "answerable": true,
+      "category": "overlap_dup",
+      "top1_score": 0.032018,
+      "first_hit_rank": 1,
+      "retrieved": [
+        {
+          "chunk_id": 45,
+          "doc_id": "wpi_reg_course_load",
+          "ordinal": 0,
+          "char_start": 0,
+          "char_end": 506,
+          "score": 0.032018
+        },
+        {
+          "chunk_id": 734,
+          "doc_id": "ug_registration",
+          "ordinal": 7,
+          "char_start": 3124,
+          "char_end": 3636,
+          "score": 0.031281
+        },
+        {
+          "chunk_id": 469,
+          "doc_id": "ug_combined_bachelormasters",
+          "ordinal": 11,
+          "char_start": 4875,
+          "char_end": 5380,
+          "score": 0.03101
+        },
+        {
+          "chunk_id": 51,
+          "doc_id": "wpi_reg_credit_conversion",
+          "ordinal": 2,
+          "char_start": 892,
+          "char_end": 1387,
+          "score": 0.029418
+        },
+        {
+          "chunk_id": 470,
+          "doc_id": "ug_combined_bachelormasters",
+          "ordinal": 12,
+          "char_start": 5316,
+          "char_end": 5697,
+          "score": 0.029214
+        }
+      ]
+    },
+    {
+      "id": "q018",
+      "answerable": true,
+      "category": "overlap_dup",
+      "top1_score": 0.032787,
+      "first_hit_rank": null,
+      "retrieved": [
+        {
+          "chunk_id": 638,
+          "doc_id": "ug_grading_policies",
+          "ordinal": 3,
+          "char_start": 1344,
+          "char_end": 1856,
+          "score": 0.032787
+        },
+        {
+          "chunk_id": 149,
+          "doc_id": "wpi_reg_grade_system",
+          "ordinal": 3,
+          "char_start": 1342,
+          "char_end": 1850,
+          "score": 0.032002
+        },
+        {
+          "chunk_id": 146,
+          "doc_id": "wpi_reg_grade_system",
+          "ordinal": 0,
+          "char_start": 0,
+          "char_end": 511,
+          "score": 0.031054
+        },
+        {
+          "chunk_id": 148,
+          "doc_id": "wpi_reg_grade_system",
+          "ordinal": 2,
+          "char_start": 894,
+          "char_end": 1406,
+          "score": 0.030777
+        },
+        {
+          "chunk_id": 635,
+          "doc_id": "ug_grading_policies",
+          "ordinal": 0,
+          "char_start": 0,
+          "char_end": 511,
+          "score": 0.030777
+        }
+      ]
+    },
+    {
+      "id": "q019",
+      "answerable": true,
+      "category": "overlap_dup",
+      "top1_score": 0.031746,
+      "first_hit_rank": null,
+      "retrieved": [
+        {
+          "chunk_id": 755,
+          "doc_id": "ug_transfer_credits",
+          "ordinal": 14,
+          "char_start": 6222,
+          "char_end": 6732,
+          "score": 0.031746
+        },
+        {
+          "chunk_id": 32,
+          "doc_id": "wpi_reg_ap_credit",
+          "ordinal": 0,
+          "char_start": 0,
+          "char_end": 511,
+          "score": 0.030679
+        },
+        {
+          "chunk_id": 882,
+          "doc_id": "ug_cs_major",
+          "ordinal": 60,
+          "char_start": 26672,
+          "char_end": 27184,
+          "score": 0.030303
+        },
+        {
+          "chunk_id": 33,
+          "doc_id": "wpi_reg_ap_credit",
+          "ordinal": 1,
+          "char_start": 447,
+          "char_end": 951,
+          "score": 0.02971
+        },
+        {
+          "chunk_id": 212,
+          "doc_id": "wpi_reg_transfer_credit",
+          "ordinal": 8,
+          "char_start": 3543,
+          "char_end": 4053,
+          "score": 0.029514
+        }
+      ]
+    },
+    {
+      "id": "q020",
+      "answerable": true,
+      "category": "ug_vs_grad",
+      "top1_score": 0.032522,
+      "first_hit_rank": null,
+      "retrieved": [
+        {
+          "chunk_id": 10,
+          "doc_id": "wpi_reg_academic_standing",
+          "ordinal": 3,
+          "char_start": 1344,
+          "char_end": 1855,
+          "score": 0.032522
+        },
+        {
+          "chunk_id": 16,
+          "doc_id": "wpi_reg_academic_standing",
+          "ordinal": 9,
+          "char_start": 4007,
+          "char_end": 4518,
+          "score": 0.031746
+        },
+        {
+          "chunk_id": 677,
+          "doc_id": "ug_academic_standing",
+          "ordinal": 2,
+          "char_start": 894,
+          "char_end": 1406,
+          "score": 0.031545
+        },
+        {
+          "chunk_id": 679,
+          "doc_id": "ug_academic_standing",
+          "ordinal": 4,
+          "char_start": 1789,
+          "char_end": 2300,
+          "score": 0.030077
+        },
+        {
+          "chunk_id": 989,
+          "doc_id": "grad_grading_academic_standards",
+          "ordinal": 5,
+          "char_start": 2219,
+          "char_end": 2731,
+          "score": 0.029274
+        }
+      ]
+    },
+    {
+      "id": "q021",
+      "answerable": false,
+      "category": "unanswerable_near_miss",
+      "top1_score": 0.031754,
+      "first_hit_rank": null,
+      "retrieved": [
+        {
+          "chunk_id": 813,
+          "doc_id": "ug_cooperative_education",
+          "ordinal": 5,
+          "char_start": 2227,
+          "char_end": 2733,
+          "score": 0.031754
+        },
+        {
+          "chunk_id": 974,
+          "doc_id": "grad_enrollment_registration",
+          "ordinal": 39,
+          "char_start": 17349,
+          "char_end": 17860,
+          "score": 0.031545
+        },
+        {
+          "chunk_id": 811,
+          "doc_id": "ug_cooperative_education",
+          "ordinal": 3,
+          "char_start": 1331,
+          "char_end": 1843,
+          "score": 0.030798
+        },
+        {
+          "chunk_id": 812,
+          "doc_id": "ug_cooperative_education",
+          "ordinal": 4,
+          "char_start": 1779,
+          "char_end": 2291,
+          "score": 0.029418
+        },
+        {
+          "chunk_id": 808,
+          "doc_id": "ug_cooperative_education",
+          "ordinal": 0,
+          "char_start": 0,
+          "char_end": 507,
+          "score": 0.028898
+        }
+      ]
+    },
+    {
+      "id": "q022",
+      "answerable": true,
+      "category": "single_fact",
+      "top1_score": 0.031545,
+      "first_hit_rank": null,
+      "retrieved": [
+        {
+          "chunk_id": 428,
+          "doc_id": "ug_degree_options",
+          "ordinal": 6,
+          "char_start": 2664,
+          "char_end": 3173,
+          "score": 0.031545
+        },
+        {
+          "chunk_id": 430,
+          "doc_id": "ug_degree_options",
+          "ordinal": 8,
+          "char_start": 3549,
+          "char_end": 4060,
+          "score": 0.031319
+        },
+        {
+          "chunk_id": 435,
+          "doc_id": "ug_degree_options",
+          "ordinal": 13,
+          "char_start": 5774,
+          "char_end": 6284,
+          "score": 0.030622
+        },
+        {
+          "chunk_id": 560,
+          "doc_id": "ug_social_science_req",
+          "ordinal": 4,
+          "char_start": 1779,
+          "char_end": 2288,
+          "score": 0.029083
+        },
+        {
+          "chunk_id": 447,
+          "doc_id": "ug_degree_options",
+          "ordinal": 25,
+          "char_start": 11114,
+          "char_end": 11626,
+          "score": 0.028446
+        }
+      ]
+    },
+    {
+      "id": "q023",
+      "answerable": false,
+      "category": "unanswerable_near_miss",
+      "top1_score": 0.032522,
+      "first_hit_rank": null,
+      "retrieved": [
+        {
+          "chunk_id": 831,
+          "doc_id": "ug_cs_major",
+          "ordinal": 9,
+          "char_start": 3985,
+          "char_end": 4489,
+          "score": 0.032522
+        },
+        {
+          "chunk_id": 1135,
+          "doc_id": "grad_cs_cert",
+          "ordinal": 8,
+          "char_start": 3553,
+          "char_end": 4061,
+          "score": 0.031545
+        },
+        {
+          "chunk_id": 837,
+          "doc_id": "ug_cs_major",
+          "ordinal": 15,
+          "char_start": 6657,
+          "char_end": 7168,
+          "score": 0.029911
+        },
+        {
+          "chunk_id": 828,
+          "doc_id": "ug_cs_major",
+          "ordinal": 6,
+          "char_start": 2658,
+          "char_end": 3164,
+          "score": 0.02901
+        },
+        {
+          "chunk_id": 883,
+          "doc_id": "ug_cs_major",
+          "ordinal": 61,
+          "char_start": 27121,
+          "char_end": 27629,
+          "score": 0.028958
+        }
+      ]
+    },
+    {
+      "id": "q024",
+      "answerable": false,
+      "category": "unanswerable_near_miss",
+      "top1_score": 0.031545,
+      "first_hit_rank": null,
+      "retrieved": [
+        {
+          "chunk_id": 1041,
+          "doc_id": "grad_cs_bsms",
+          "ordinal": 4,
+          "char_start": 1775,
+          "char_end": 2284,
+          "score": 0.031545
+        },
+        {
+          "chunk_id": 828,
+          "doc_id": "ug_cs_major",
+          "ordinal": 6,
+          "char_start": 2658,
+          "char_end": 3164,
+          "score": 0.031025
+        },
+        {
+          "chunk_id": 829,
+          "doc_id": "ug_cs_major",
+          "ordinal": 7,
+          "char_start": 3100,
+          "char_end": 3606,
+          "score": 0.029412
+        },
+        {
+          "chunk_id": 836,
+          "doc_id": "ug_cs_major",
+          "ordinal": 14,
+          "char_start": 6209,
+          "char_end": 6721,
+          "score": 0.026993
+        },
+        {
+          "chunk_id": 883,
+          "doc_id": "ug_cs_major",
+          "ordinal": 61,
+          "char_start": 27121,
+          "char_end": 27629,
+          "score": 0.026847
+        }
+      ]
+    },
+    {
+      "id": "q025",
+      "answerable": false,
+      "category": "unanswerable_near_miss",
+      "top1_score": 0.032266,
+      "first_hit_rank": null,
+      "retrieved": [
+        {
+          "chunk_id": 496,
+          "doc_id": "ug_global_projects_program",
+          "ordinal": 3,
+          "char_start": 1339,
+          "char_end": 1850,
+          "score": 0.032266
+        },
+        {
+          "chunk_id": 486,
+          "doc_id": "ug_mqp",
+          "ordinal": 4,
+          "char_start": 1776,
+          "char_end": 2282,
+          "score": 0.02901
+        },
+        {
+          "chunk_id": 876,
+          "doc_id": "ug_cs_major",
+          "ordinal": 54,
+          "char_start": 24008,
+          "char_end": 24513,
+          "score": 0.028373
+        },
+        {
+          "chunk_id": 473,
+          "doc_id": "ug_iqp",
+          "ordinal": 2,
+          "char_start": 892,
+          "char_end": 1398,
+          "score": 0.028219
+        },
+        {
+          "chunk_id": 480,
+          "doc_id": "ug_iqp",
+          "ordinal": 9,
+          "char_start": 3993,
+          "char_end": 4504,
+          "score": 0.028175
+        }
+      ]
+    },
+    {
+      "id": "q026",
+      "answerable": true,
+      "category": "single_fact",
+      "top1_score": 0.032266,
+      "first_hit_rank": 1,
+      "retrieved": [
+        {
+          "chunk_id": 557,
+          "doc_id": "ug_social_science_req",
+          "ordinal": 1,
+          "char_start": 446,
+          "char_end": 955,
+          "score": 0.032266
+        },
+        {
+          "chunk_id": 899,
+          "doc_id": "grad_degree_cert_req",
+          "ordinal": 0,
+          "char_start": 0,
+          "char_end": 510,
+          "score": 0.031754
+        },
+        {
+          "chunk_id": 900,
+          "doc_id": "grad_degree_cert_req",
+          "ordinal": 1,
+          "char_start": 446,
+          "char_end": 954,
+          "score": 0.031754
+        },
+        {
+          "chunk_id": 1102,
+          "doc_id": "grad_cs_phd",
+          "ordinal": 8,
+          "char_start": 3560,
+          "char_end": 4063,
+          "score": 0.028259
+        },
+        {
+          "chunk_id": 916,
+          "doc_id": "grad_degree_cert_req",
+          "ordinal": 17,
+          "char_start": 7571,
+          "char_end": 8080,
+          "score": 0.026876
+        }
+      ]
+    },
+    {
+      "id": "q027",
+      "answerable": false,
+      "category": "unanswerable_near_miss",
+      "top1_score": 0.027693,
+      "first_hit_rank": null,
+      "retrieved": [
+        {
+          "chunk_id": 146,
+          "doc_id": "wpi_reg_grade_system",
+          "ordinal": 0,
+          "char_start": 0,
+          "char_end": 511,
+          "score": 0.027693
+        },
+        {
+          "chunk_id": 808,
+          "doc_id": "ug_cooperative_education",
+          "ordinal": 0,
+          "char_start": 0,
+          "char_end": 507,
+          "score": 0.016393
+        },
+        {
+          "chunk_id": 969,
+          "doc_id": "grad_enrollment_registration",
+          "ordinal": 34,
+          "char_start": 15121,
+          "char_end": 15629,
+          "score": 0.016393
+        },
+        {
+          "chunk_id": 45,
+          "doc_id": "wpi_reg_course_load",
+          "ordinal": 0,
+          "char_start": 0,
+          "char_end": 506,
+          "score": 0.016129
+        },
+        {
+          "chunk_id": 222,
+          "doc_id": "wpi_reg_transfer_credit",
+          "ordinal": 18,
+          "char_start": 7999,
+          "char_end": 8510,
+          "score": 0.016129
+        }
+      ]
+    },
+    {
+      "id": "q028",
+      "answerable": false,
+      "category": "unanswerable_near_miss",
+      "top1_score": 0.03125,
+      "first_hit_rank": null,
+      "retrieved": [
+        {
+          "chunk_id": 736,
+          "doc_id": "ug_registration",
+          "ordinal": 9,
+          "char_start": 4014,
+          "char_end": 4440,
+          "score": 0.03125
+        },
+        {
+          "chunk_id": 527,
+          "doc_id": "ug_humanities_arts_req",
+          "ordinal": 29,
+          "char_start": 12897,
+          "char_end": 13405,
+          "score": 0.030886
+        },
+        {
+          "chunk_id": 525,
+          "doc_id": "ug_humanities_arts_req",
+          "ordinal": 27,
+          "char_start": 12004,
+          "char_end": 12513,
+          "score": 0.027273
+        },
+        {
+          "chunk_id": 149,
+          "doc_id": "wpi_reg_grade_system",
+          "ordinal": 3,
+          "char_start": 1342,
+          "char_end": 1850,
+          "score": 0.016393
+        },
+        {
+          "chunk_id": 222,
+          "doc_id": "wpi_reg_transfer_credit",
+          "ordinal": 18,
+          "char_start": 7999,
+          "char_end": 8510,
+          "score": 0.016129
+        }
+      ]
+    },
+    {
+      "id": "q029",
+      "answerable": false,
+      "category": "unanswerable_out_of_scope",
+      "top1_score": 0.029211,
+      "first_hit_rank": null,
+      "retrieved": [
+        {
+          "chunk_id": 201,
+          "doc_id": "wpi_reg_returning_to_wpi",
+          "ordinal": 20,
+          "char_start": 8885,
+          "char_end": 9391,
+          "score": 0.029211
+        },
+        {
+          "chunk_id": 238,
+          "doc_id": "wpi_reg_withdrawal_leave",
+          "ordinal": 10,
+          "char_start": 4421,
+          "char_end": 4929,
+          "score": 0.016393
+        },
+        {
+          "chunk_id": 788,
+          "doc_id": "ug_designation_class_year",
+          "ordinal": 0,
+          "char_start": 0,
+          "char_end": 512,
+          "score": 0.016393
+        },
+        {
+          "chunk_id": 198,
+          "doc_id": "wpi_reg_returning_to_wpi",
+          "ordinal": 17,
+          "char_start": 7549,
+          "char_end": 8056,
+          "score": 0.016129
+        },
+        {
+          "chunk_id": 229,
+          "doc_id": "wpi_reg_withdrawal_leave",
+          "ordinal": 1,
+          "char_start": 442,
+          "char_end": 938,
+          "score": 0.016129
+        }
+      ]
+    },
+    {
+      "id": "q030",
+      "answerable": false,
+      "category": "unanswerable_out_of_scope",
+      "top1_score": 0.029206,
+      "first_hit_rank": null,
+      "retrieved": [
+        {
+          "chunk_id": 89,
+          "doc_id": "wpi_reg_ferpa",
+          "ordinal": 37,
+          "char_start": 16409,
+          "char_end": 16918,
+          "score": 0.029206
+        },
+        {
+          "chunk_id": 330,
+          "doc_id": "wpi_conduct_2026_2027_pdf",
+          "ordinal": 53,
+          "char_start": 23578,
+          "char_end": 24087,
+          "score": 0.027864
+        },
+        {
+          "chunk_id": 93,
+          "doc_id": "wpi_reg_ferpa",
+          "ordinal": 41,
+          "char_start": 18190,
+          "char_end": 18696,
+          "score": 0.02632
+        },
+        {
+          "chunk_id": 96,
+          "doc_id": "wpi_reg_ferpa",
+          "ordinal": 44,
+          "char_start": 19521,
+          "char_end": 20021,
+          "score": 0.016393
+        },
+        {
+          "chunk_id": 727,
+          "doc_id": "ug_registration",
+          "ordinal": 0,
+          "char_start": 0,
+          "char_end": 512,
+          "score": 0.016393
+        }
+      ]
+    },
+    {
+      "id": "q031",
+      "answerable": false,
+      "category": "unanswerable_out_of_scope",
+      "top1_score": 0.030159,
+      "first_hit_rank": null,
+      "retrieved": [
+        {
+          "chunk_id": 916,
+          "doc_id": "grad_degree_cert_req",
+          "ordinal": 17,
+          "char_start": 7571,
+          "char_end": 8080,
+          "score": 0.030159
+        },
+        {
+          "chunk_id": 716,
+          "doc_id": "ug_academic_advising",
+          "ordinal": 7,
+          "char_start": 3123,
+          "char_end": 3635,
+          "score": 0.02938
+        },
+        {
+          "chunk_id": 111,
+          "doc_id": "wpi_reg_grade_appeal_change",
+          "ordinal": 11,
+          "char_start": 4908,
+          "char_end": 5419,
+          "score": 0.028382
+        },
+        {
+          "chunk_id": 632,
+          "doc_id": "ug_independent_study",
+          "ordinal": 0,
+          "char_start": 0,
+          "char_end": 507,
+          "score": 0.016393
+        },
+        {
+          "chunk_id": 690,
+          "doc_id": "ug_academic_standing",
+          "ordinal": 15,
+          "char_start": 6687,
+          "char_end": 7197,
+          "score": 0.016129
+        }
+      ]
+    }
+  ]
+}
