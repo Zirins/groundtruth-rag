@@ -27,3 +27,7 @@ include = ["app*", "evals*"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["."]
+addopts = "-m 'not live'"
+markers = [
+    "live: requires live PostgreSQL/pgvector DB and local embedding model (skipped by default and in CI)",
+]
