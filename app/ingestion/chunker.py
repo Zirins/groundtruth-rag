@@ -93,6 +93,36 @@ def chunk_fixed(
     return chunks
 
 
+def _is_orphan_heading(text: str, start: int, end: int) -> bool:
+    """True when a section is only a markdown heading and the whitespace after it."""
+    line_end = text.find("\n", start, end)
+    if line_end == -1:
+        heading_line = text[start:end]
+        body = ""
+    else:
+        heading_line = text[start:line_end]
+        body = text[line_end + 1 : end]
+    if _HEADING_LINE_RE.fullmatch(heading_line) is None:
+        return False
+    return body.strip() == ""
+
+
+def _merge_orphan_headings(text: str, sections: list[tuple[int, int]]) -> list[tuple[int, int]]:
+    """Attach a heading that has no body to the following section."""
+    merged: list[tuple[int, int]] = []
+    index = 0
+    while index < len(sections):
+        start, end = sections[index]
+        if _is_orphan_heading(text, start, end) and index + 1 < len(sections):
+            _next_start, next_end = sections[index + 1]
+            sections[index + 1] = (start, next_end)
+            index += 1
+            continue
+        merged.append((start, end))
+        index += 1
+    return merged
+
+
 def chunk_heading(
     doc_id: str,
     text: str,
@@ -100,7 +130,12 @@ def chunk_heading(
     chunk_size: int,
     chunk_overlap: int,
 ) -> list[Chunk]:
-    """Heading-aware chunker: split on markdown headings, then size-cap long sections."""
+    """Heading-aware chunker: split on markdown headings, then size-cap long sections.
+
+    A heading with no body of its own is kept on the following section so it is
+    not stored as a tiny chunk. Sections longer than chunk_size are split with
+    the fixed-size chunker, so the heading stays on the first piece.
+    """
     if chunk_size <= 0:
         raise ValueError("chunk_size must be positive")
     if chunk_overlap < 0 or chunk_overlap >= chunk_size:
@@ -120,6 +155,7 @@ def chunk_heading(
     for i, start in enumerate(boundaries):
         end = boundaries[i + 1] if i + 1 < len(boundaries) else n
         sections.append((start, end))
+    sections = _merge_orphan_headings(text, sections)
 
     chunks: list[Chunk] = []
     ordinal = 0

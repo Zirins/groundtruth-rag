@@ -162,6 +162,13 @@ def main(argv: list[str] | None = None) -> int:
     )
     parser.add_argument("--chunk-size", type=int, default=512)
     parser.add_argument("--chunk-overlap", type=int, default=64)
+    parser.add_argument(
+        "--chunker",
+        action="append",
+        choices=DEFAULT_CHUNKERS,
+        dest="chunkers",
+        help="Limit the grid to this chunker. Repeat to include more than one. Default: fixed and heading.",
+    )
     parser.add_argument("--rrf-k", type=int, default=60)
     parser.add_argument("--hybrid-candidate-k", type=int, default=20)
     parser.add_argument("--overlap-threshold", type=float, default=0.8)
@@ -183,7 +190,11 @@ def main(argv: list[str] | None = None) -> int:
         )
         return 0
 
+    selected_chunkers: tuple[ChunkerType, ...] = (
+        tuple(args.chunkers) if args.chunkers else DEFAULT_CHUNKERS
+    )
     configs = build_grid_configs(
+        chunkers=selected_chunkers,
         chunk_size=args.chunk_size,
         chunk_overlap=args.chunk_overlap,
         rrf_k=args.rrf_k,

@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 from pathlib import Path
+from typing import Self
 
 import pytest
 
@@ -176,3 +177,76 @@ def test_run_grid_executes_18_combos_skips_on_rerun_and_summarizes(tmp_path: Pat
     assert "unanswerable_near_miss" in md
     assert "2 (1/1)" in md
     assert "1/1 (100.0%)" in md
+
+
+def test_grid_main_can_limit_the_run_to_one_chunker(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
+    dataset = tmp_path / "questions.jsonl"
+    dataset.write_text(
+        json.dumps(
+            {
+                "id": "q-1",
+                "question": "What color are widgets?",
+                "answerable": True,
+                "split": "dev",
+                "category": "single_fact",
+                "reference_answer": "Blue.",
+                "normalizer_version": "1.0.1",
+                "gold_spans": [
+                    {"doc_id": "d1", "char_start": 0, "char_end": 20, "text_hash": "a" * 64, "group": 0}
+                ],
+                "notes": "",
+            }
+        )
+        + "\n",
+        encoding="utf-8",
+    )
+    manifest = tmp_path / "manifest.json"
+    manifest.write_text(json.dumps({"normalizer_version": "1.0.1"}), encoding="utf-8")
+    results = tmp_path / "results"
+
+    class FakeEmbedder:
+        def __init__(self, model_id: str) -> None:
+            self.model_id = model_id
+
+        def embed_query(self, question: str) -> list[float]:
+            del question
+            return [0.1]
+
+    class FakeConn:
+        def __enter__(self) -> Self:
+            return self
+
+        def __exit__(self, *_args: object) -> bool:
+            return False
+
+    monkeypatch.setattr("scripts.run_experiments.SentenceTransformerEmbedder", FakeEmbedder)
+    monkeypatch.setattr("scripts.run_experiments.connect_db", lambda: FakeConn())
+    monkeypatch.setattr(
+        "scripts.run_experiments.retrieve",
+        lambda conn, question, vec, cfg: [],
+    )
+
+    code = grid_main(
+        [
+            "--dataset",
+            str(dataset),
+            "--manifest",
+            str(manifest),
+            "--results-dir",
+            str(results),
+            "--chunker",
+            "heading",
+            "--chunk-size",
+            "1024",
+            "--chunk-overlap",
+            "200",
+        ]
+    )
+    assert code == 0
+    saved = list(results.glob("*.json"))
+    assert len(saved) == 9
+    configs = [json.loads(path.read_text(encoding="utf-8"))["config"] for path in saved]
+    assert {row["chunker"] for row in configs} == {"heading"}
+    assert {row["chunk_size"] for row in configs} == {1024}
+    assert {row["chunk_overlap"] for row in configs} == {200}
+    assert {row["span_overlap_threshold"] for row in configs} == {0.8}

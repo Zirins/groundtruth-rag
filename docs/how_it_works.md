@@ -21,8 +21,8 @@ Both chunkers are hand-rolled and controlled by `PipelineConfig` (`chunk_size`, 
 
 - **`fixed` (`chunk_fixed`):** Slides a fixed character window (`512` chars, `64` char overlap) across the document, snapping to the nearest word/newline boundary in the last 20% of the window so words aren't chopped in half.
   - *Tradeoff:* Predictable chunk sizes and fewer total chunks (`1,143` across the 76 docs), but can split right across a policy heading and its body or mix two unrelated sections into one chunk.
-- **`heading` (`chunk_heading`):** Splits first on Markdown headings (`#`–`######`), keeping short sections intact as a single chunk and falling back to `chunk_fixed` only for sections longer than `chunk_size`.
-  - *Tradeoff:* Keeps headings attached to the rules they describe and avoids mixing adjacent sections, at the cost of more total chunks (`1,293`) and some very short chunks for brief sections.
+- **`heading` (`chunk_heading`):** Splits first on Markdown headings (`#`–`######`). A heading with no body is attached to the following section. Short sections stay one chunk; longer ones fall back to `chunk_fixed`.
+  - *Tradeoff:* Keeps a heading with the rule under it and avoids mixing adjacent sections. Brief sections can still be short. The saved 512/64 heading index has 1,293 chunks and was built before orphan headings were attached. The 1024/200 heading index has 745 chunks.
 
 ---
 
