@@ -92,6 +92,12 @@ def test_live_self_retrieval_smoke(chunker: str) -> None:
                 if matched:
                     hits[k] += 1
 
+        print(
+            f"\n[smoke:{chunker}] n={len(sample)} "
+            f"hit@1={hits[1]}/{len(sample)} ({hits[1]/len(sample):.1%}) "
+            f"hit@5={hits[5]}/{len(sample)} ({hits[5]/len(sample):.1%}) "
+            f"hit@10={hits[10]}/{len(sample)} ({hits[10]/len(sample):.1%})"
+        )
         # Sanity bar: self-retrieval should easily exceed 80% at k=5 and 90% at k=10
         assert hits[5] / len(sample) >= 0.8
         assert hits[10] / len(sample) >= 0.9
