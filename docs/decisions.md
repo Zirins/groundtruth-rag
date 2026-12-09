@@ -42,6 +42,11 @@
 - **Why:** Strict 100% containment penalizes chunkers unfairly when a boundary clips a few trailing characters of a long gold span, while 80% overlap prevents false hits from tiny incidental overlaps.
 - **Alternative:** Exact 100% containment only (too brittle across chunk boundary sweeps) or any >0 overlap (too permissive).
 
+### 9. PostgreSQL `fulltext` (`websearch_to_tsquery` + `ts_rank_cd`) and `hybrid` RRF (`rrf_k=60`, `N=20`)
+- **What:** Add `fulltext` search over `chunks.tsv` using `websearch_to_tsquery('english', query)` (AND semantics) with an `OR`-relaxed fallback via `plainto_tsquery` when fewer than `top_k` rows match, ranked by `ts_rank_cd`. Add `hybrid` mode fusing top-`hybrid_candidate_k` (default `20`) `dense` and `fulltext` results via Reciprocal Rank Fusion (`1 / (rrf_k + rank)`, default `rrf_k = 60`).
+- **Why:** Named `fulltext` (not BM25) because `ts_rank_cd` computes cover density without corpus-level IDF or Okapi length saturation. The `OR` fallback prevents 0-hit failures on long natural-language questions where one word is phrased differently, while RRF combines incompatible score scales (cosine similarity vs. `ts_rank_cd`) cleanly without tuning weights.
+- **Alternative:** Installing a separate BM25 extension (`pg_search`/ParadeDB) or linear score interpolation (sensitive to score scale drift).
+
 ---
 
 ## Requirements for later steps
