@@ -9,10 +9,14 @@ description = "Evaluation-driven RAG system over public academic policies"
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
+    "fastapi==0.166.0",
+    "google-genai==3.8.0",
+    "httpx==0.28.1",
     "pgvector==0.5.1",
     "psycopg[binary]==3.3.10",
     "pypdf==6.21.4",
     "sentence-transformers==6.3.0",
+    "uvicorn==0.56.0",
 ]
 
 [project.optional-dependencies]
