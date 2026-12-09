@@ -82,6 +82,28 @@ def test_normalize_html_renders_cleancatalog_course_rows_on_one_line() -> None:
     assert "Minimum Units | 1/3" in out
 
 
+def test_normalize_html_strips_dead_links_and_deduplicates_table_headers() -> None:
+    html = """<!doctype html><html><body><main>
+      <h1>Major</h1>
+      <div class="row degree-row degree-row-header">
+        <div class="col-3">Item #</div><div class="col-7">Title</div><div class="col-2">Units</div>
+      </div>
+      <div class="row degree-row degree-row-header">
+        <div class="col-3">Item #</div><div class="col-7">Title</div><div class="col-2">Units</div>
+      </div>
+      <p>Click here for more details.</p>
+      <p>Program Chart and/or Course Flow Chart</p>
+      <h2>Second Section</h2>
+      <div class="row degree-row degree-row-header">
+        <div class="col-3">Item #</div><div class="col-7">Title</div><div class="col-2">Units</div>
+      </div>
+    </main></body></html>"""
+    out = normalize_html(html)
+    assert "Click here for more details." not in out
+    assert "Program Chart and/or Course Flow Chart" not in out
+    assert out.count("Item # | Title | Units") == 2
+
+
 def test_normalize_pdf_text_unwraps_lines_and_strips_toc_and_page_numbers() -> None:
     pages = [
         (
@@ -118,4 +140,4 @@ def test_normalize_is_byte_identical_across_runs() -> None:
     second = normalize_html(SAMPLE_HTML)
     assert first == second
     assert sha256_text(first) == sha256_text(second)
-    assert NORMALIZER_VERSION == "1.0.0"
+    assert NORMALIZER_VERSION == "1.0.1"

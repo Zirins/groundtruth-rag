@@ -8,7 +8,7 @@ import unicodedata
 from html.parser import HTMLParser
 from pathlib import Path
 
-NORMALIZER_VERSION = "1.0.0"
+NORMALIZER_VERSION = "1.0.1"
 
 _SKIP_TAGS = frozenset({"script", "style", "noscript", "svg", "footer", "nav", "aside", "form", "button"})
 _VOID_TAGS = frozenset({
@@ -252,16 +252,35 @@ def clean_text_deterministic(text: str) -> str:
     return (joined + "\n") if joined else ""
 
 
+_DEAD_BOILERPLATE_LINE_RE = re.compile(
+    r"^(?:skip to main content|download as pdf|back to top|return to top|"
+    r"click here(?: for more details)?\.?|program chart and/or course flow chart)\s*$",
+    re.IGNORECASE,
+)
+_REPEATABLE_TABLE_HEADER_RE = re.compile(r"^item #\s*\|\s*title\s*\|\s*units$", re.IGNORECASE)
+
+
 def normalize_html(raw_html: str) -> str:
     """Normalize an HTML document into deterministic plain text with markdown headings."""
     has_main = bool(re.search(r"<main\b", raw_html, flags=re.IGNORECASE))
     parser = _MainHtmlExtractor(has_main=has_main)
     parser.feed(raw_html)
     parser.close()
-    raw_text = "".join(parser.tokens)
-    raw_text = re.sub(r"(?m)^Skip to main content\s*$", "", raw_text)
-    raw_text = re.sub(r"(?m)^Download as PDF\s*$", "", raw_text)
-    return clean_text_deterministic(raw_text)
+    cleaned = clean_text_deterministic("".join(parser.tokens))
+    out_lines: list[str] = []
+    seen_table_header_in_section = False
+    for line in cleaned.split("\n"):
+        stripped = line.strip()
+        if _DEAD_BOILERPLATE_LINE_RE.match(stripped):
+            continue
+        if stripped.startswith("#"):
+            seen_table_header_in_section = False
+        elif _REPEATABLE_TABLE_HEADER_RE.match(stripped):
+            if seen_table_header_in_section:
+                continue
+            seen_table_header_in_section = True
+        out_lines.append(line)
+    return clean_text_deterministic("\n".join(out_lines))
 
 
 def _is_pdf_heading(line: str, prev_line: str | None) -> bool:
