@@ -173,7 +173,7 @@ class GeminiClient:
         return generation
 
     def _generate_with_retries(self, prompt: str) -> Any:
-        """Retry 429/500/503. Failed attempts are not cached and do not spend the call cap."""
+        """Retry 500/503. A 429 is returned immediately so a daily quota is not burned by retries."""
         delay = 2.0
         for attempt in range(6):
             try:
@@ -184,7 +184,7 @@ class GeminiClient:
                 )
             except Exception as exc:
                 code = getattr(exc, "code", None)
-                if code not in (429, 500, 503) or attempt == 5:
+                if code not in (500, 503) or attempt == 5:
                     raise
                 self._sleep(delay)
                 delay *= 2
