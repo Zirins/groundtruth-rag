@@ -36,6 +36,9 @@ models/
 data/raw/
 data/processed/
 
+# Local labeling inbox (copied corpus quotes). The template stays tracked.
+evals/dataset/labeling_inbox.md
+
 # LLM response cache (local experiment cache)
 .llm_cache/
 
