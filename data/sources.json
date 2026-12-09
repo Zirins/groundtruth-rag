@@ -1,0 +1,615 @@
+{
+  "corpus_name": "wpi-academic-policies-2026-27",
+  "pinned_academic_year": "2026-27",
+  "notes": "Public WPI academic policies, degree requirements, and Computer Science requirements. Excludes full catalog PDFs, login-gated pages, 2024-25 AI report, and undated AI guide PDFs.",
+  "sources": [
+    {
+      "doc_id": "wpi_reg_forms_policies_procedures",
+      "url": "https://www.wpi.edu/offices/registrar/forms-policies-procedures",
+      "source_group": "wpi_registrar",
+      "academic_year": "standing (undated; versioned by fetch_date + sha256_raw)",
+      "overlap_topic": null,
+      "license_note": "WPI Copyright; public webpage; local non-commercial eval only per WPI Legal & Trademark Notices"
+    },
+    {
+      "doc_id": "wpi_reg_academic_scheduling",
+      "url": "https://www.wpi.edu/offices/registrar/policies-procedures/academic-scheduling",
+      "source_group": "wpi_registrar",
+      "academic_year": "standing (undated; versioned by fetch_date + sha256_raw)",
+      "overlap_topic": null,
+      "license_note": "WPI Copyright; public webpage; local non-commercial eval only per WPI Legal & Trademark Notices"
+    },
+    {
+      "doc_id": "wpi_reg_academic_standing",
+      "url": "https://www.wpi.edu/offices/registrar/policies-procedures/academic-standing",
+      "source_group": "wpi_registrar",
+      "academic_year": "2026-27 (effective Fall 2026)",
+      "overlap_topic": "academic_standing",
+      "license_note": "WPI Copyright; public webpage; local non-commercial eval only per WPI Legal & Trademark Notices"
+    },
+    {
+      "doc_id": "wpi_reg_ap_credit",
+      "url": "https://www.wpi.edu/offices/registrar/policies-procedures/ap-credit",
+      "source_group": "wpi_registrar",
+      "academic_year": "standing (undated; versioned by fetch_date + sha256_raw)",
+      "overlap_topic": null,
+      "license_note": "WPI Copyright; public webpage; local non-commercial eval only per WPI Legal & Trademark Notices"
+    },
+    {
+      "doc_id": "wpi_reg_calculus_retroactive_credit",
+      "url": "https://www.wpi.edu/offices/registrar/policies-procedures/calculus-retroactive-credit",
+      "source_group": "wpi_registrar",
+      "academic_year": "standing (undated; versioned by fetch_date + sha256_raw)",
+      "overlap_topic": null,
+      "license_note": "WPI Copyright; public webpage; local non-commercial eval only per WPI Legal & Trademark Notices"
+    },
+    {
+      "doc_id": "wpi_reg_course_load",
+      "url": "https://www.wpi.edu/offices/registrar/policies-procedures/course-load",
+      "source_group": "wpi_registrar",
+      "academic_year": "standing (effective Fall 2009; versioned by fetch_date + sha256_raw)",
+      "overlap_topic": null,
+      "license_note": "WPI Copyright; public webpage; local non-commercial eval only per WPI Legal & Trademark Notices"
+    },
+    {
+      "doc_id": "wpi_reg_credit_conversion",
+      "url": "https://www.wpi.edu/offices/registrar/policies-procedures/credit-conversion",
+      "source_group": "wpi_registrar",
+      "academic_year": "standing (effective Fall 2011; versioned by fetch_date + sha256_raw)",
+      "overlap_topic": null,
+      "license_note": "WPI Copyright; public webpage; local non-commercial eval only per WPI Legal & Trademark Notices"
+    },
+    {
+      "doc_id": "wpi_reg_ferpa",
+      "url": "https://www.wpi.edu/offices/registrar/policies-procedures/ferpa",
+      "source_group": "wpi_registrar",
+      "academic_year": "standing (undated; versioned by fetch_date + sha256_raw)",
+      "overlap_topic": "ferpa_directory_info",
+      "license_note": "WPI Copyright; public webpage; local non-commercial eval only per WPI Legal & Trademark Notices"
+    },
+    {
+      "doc_id": "wpi_reg_grade_appeal_change",
+      "url": "https://www.wpi.edu/offices/registrar/policies-procedures/grade-appeal-grade-change-policy",
+      "source_group": "wpi_registrar",
+      "academic_year": "standing (undated; versioned by fetch_date + sha256_raw)",
+      "overlap_topic": null,
+      "license_note": "WPI Copyright; public webpage; local non-commercial eval only per WPI Legal & Trademark Notices"
+    },
+    {
+      "doc_id": "wpi_reg_grade_system",
+      "url": "https://www.wpi.edu/offices/registrar/policies-procedures/grade-system",
+      "source_group": "wpi_registrar",
+      "academic_year": "standing (undated; versioned by fetch_date + sha256_raw)",
+      "overlap_topic": "grading_system",
+      "license_note": "WPI Copyright; public webpage; local non-commercial eval only per WPI Legal & Trademark Notices"
+    },
+    {
+      "doc_id": "wpi_reg_ib_credit",
+      "url": "https://www.wpi.edu/offices/registrar/policies-procedures/ib-credit",
+      "source_group": "wpi_registrar",
+      "academic_year": "standing (undated; versioned by fetch_date + sha256_raw)",
+      "overlap_topic": null,
+      "license_note": "WPI Copyright; public webpage; local non-commercial eval only per WPI Legal & Trademark Notices"
+    },
+    {
+      "doc_id": "wpi_reg_project_grading",
+      "url": "https://www.wpi.edu/offices/registrar/policies-procedures/project-grading",
+      "source_group": "wpi_registrar",
+      "academic_year": "standing (undated; versioned by fetch_date + sha256_raw)",
+      "overlap_topic": null,
+      "license_note": "WPI Copyright; public webpage; local non-commercial eval only per WPI Legal & Trademark Notices"
+    },
+    {
+      "doc_id": "wpi_reg_returning_to_wpi",
+      "url": "https://www.wpi.edu/offices/registrar/policies-procedures/returning-to-wpi",
+      "source_group": "wpi_registrar",
+      "academic_year": "standing (undated; versioned by fetch_date + sha256_raw)",
+      "overlap_topic": "returning_from_leave",
+      "license_note": "WPI Copyright; public webpage; local non-commercial eval only per WPI Legal & Trademark Notices"
+    },
+    {
+      "doc_id": "wpi_reg_transfer_credit",
+      "url": "https://www.wpi.edu/offices/registrar/policies-procedures/transfer-credit",
+      "source_group": "wpi_registrar",
+      "academic_year": "standing (effective Jan 2024; versioned by fetch_date + sha256_raw)",
+      "overlap_topic": "transfer_credit",
+      "license_note": "WPI Copyright; public webpage; local non-commercial eval only per WPI Legal & Trademark Notices"
+    },
+    {
+      "doc_id": "wpi_reg_waitlist",
+      "url": "https://www.wpi.edu/offices/registrar/policies-procedures/waitlist",
+      "source_group": "wpi_registrar",
+      "academic_year": "standing (undated; versioned by fetch_date + sha256_raw)",
+      "overlap_topic": null,
+      "license_note": "WPI Copyright; public webpage; local non-commercial eval only per WPI Legal & Trademark Notices"
+    },
+    {
+      "doc_id": "wpi_reg_withdrawal_leave",
+      "url": "https://www.wpi.edu/offices/registrar/policies-procedures/withdrawal-or-leave-of-absence",
+      "source_group": "wpi_registrar",
+      "academic_year": "standing (undated; versioned by fetch_date + sha256_raw)",
+      "overlap_topic": "withdrawal_leave",
+      "license_note": "WPI Copyright; public webpage; local non-commercial eval only per WPI Legal & Trademark Notices"
+    },
+    {
+      "doc_id": "wpi_pol_academic_integrity",
+      "url": "https://www.wpi.edu/about/policies/academic-integrity",
+      "source_group": "wpi_policies",
+      "academic_year": "standing (undated; versioned by fetch_date + sha256_raw)",
+      "overlap_topic": "academic_integrity",
+      "license_note": "WPI Copyright; public webpage; local non-commercial eval only per WPI Legal & Trademark Notices"
+    },
+    {
+      "doc_id": "wpi_pol_academic_integrity_resources",
+      "url": "https://www.wpi.edu/about/policies/academic-integrity/student-resources",
+      "source_group": "wpi_policies",
+      "academic_year": "standing (undated; versioned by fetch_date + sha256_raw)",
+      "overlap_topic": "academic_integrity",
+      "license_note": "WPI Copyright; public webpage; local non-commercial eval only per WPI Legal & Trademark Notices"
+    },
+    {
+      "doc_id": "wpi_pol_academic_integrity_pdf",
+      "url": "https://www.wpi.edu/sites/default/files/2025-08/Academic-Integrity-Policy---Passed-05-13-2025.pdf",
+      "source_group": "wpi_policies",
+      "academic_year": "standing (passed 2025-05-13; versioned by fetch_date + sha256_raw)",
+      "overlap_topic": "academic_integrity",
+      "license_note": "WPI Copyright; public PDF; local non-commercial eval only per WPI Legal & Trademark Notices"
+    },
+    {
+      "doc_id": "wpi_conduct_2026_2027_pdf",
+      "url": "https://www.wpi.edu/sites/default/files/2026-08/Final-Student-Code-of-Conduct-2026-2027.pdf",
+      "source_group": "wpi_policies",
+      "academic_year": "2026-27",
+      "overlap_topic": null,
+      "license_note": "WPI Copyright; public PDF; local non-commercial eval only per WPI Legal & Trademark Notices"
+    },
+    {
+      "doc_id": "ug_the_wpi_plan",
+      "url": "https://wpi.cleancatalog.net/the-wpi-plan",
+      "source_group": "ug_catalog_2026_27",
+      "academic_year": "2026-27",
+      "overlap_topic": null,
+      "license_note": "WPI Copyright 2026; Undergraduate Catalog 2026-27; local non-commercial eval only"
+    },
+    {
+      "doc_id": "ug_policies_practices",
+      "url": "https://wpi.cleancatalog.net/policies-practices",
+      "source_group": "ug_catalog_2026_27",
+      "academic_year": "2026-27",
+      "overlap_topic": null,
+      "license_note": "WPI Copyright 2026; Undergraduate Catalog 2026-27; local non-commercial eval only"
+    },
+    {
+      "doc_id": "ug_wpi_degree_requirements",
+      "url": "https://wpi.cleancatalog.net/wpi-degree-requirements",
+      "source_group": "ug_catalog_2026_27",
+      "academic_year": "2026-27",
+      "overlap_topic": null,
+      "license_note": "WPI Copyright 2026; Undergraduate Catalog 2026-27; local non-commercial eval only"
+    },
+    {
+      "doc_id": "ug_degree_options",
+      "url": "https://wpi.cleancatalog.net/degree-options",
+      "source_group": "ug_catalog_2026_27",
+      "academic_year": "2026-27",
+      "overlap_topic": null,
+      "license_note": "WPI Copyright 2026; Undergraduate Catalog 2026-27; local non-commercial eval only"
+    },
+    {
+      "doc_id": "ug_double_major",
+      "url": "https://wpi.cleancatalog.net/double-major",
+      "source_group": "ug_catalog_2026_27",
+      "academic_year": "2026-27",
+      "overlap_topic": null,
+      "license_note": "WPI Copyright 2026; Undergraduate Catalog 2026-27; local non-commercial eval only"
+    },
+    {
+      "doc_id": "ug_early_completion",
+      "url": "https://wpi.cleancatalog.net/early-completion",
+      "source_group": "ug_catalog_2026_27",
+      "academic_year": "2026-27",
+      "overlap_topic": null,
+      "license_note": "WPI Copyright 2026; Undergraduate Catalog 2026-27; local non-commercial eval only"
+    },
+    {
+      "doc_id": "ug_combined_bachelormasters",
+      "url": "https://wpi.cleancatalog.net/combined-bachelormasters-program",
+      "source_group": "ug_catalog_2026_27",
+      "academic_year": "2026-27",
+      "overlap_topic": null,
+      "license_note": "WPI Copyright 2026; Undergraduate Catalog 2026-27; local non-commercial eval only"
+    },
+    {
+      "doc_id": "ug_iqp",
+      "url": "https://wpi.cleancatalog.net/the-interactive-qualifying-project",
+      "source_group": "ug_catalog_2026_27",
+      "academic_year": "2026-27",
+      "overlap_topic": null,
+      "license_note": "WPI Copyright 2026; Undergraduate Catalog 2026-27; local non-commercial eval only"
+    },
+    {
+      "doc_id": "ug_mqp",
+      "url": "https://wpi.cleancatalog.net/the-major-qualifying-project",
+      "source_group": "ug_catalog_2026_27",
+      "academic_year": "2026-27",
+      "overlap_topic": null,
+      "license_note": "WPI Copyright 2026; Undergraduate Catalog 2026-27; local non-commercial eval only"
+    },
+    {
+      "doc_id": "ug_global_projects_program",
+      "url": "https://wpi.cleancatalog.net/global-projects-program",
+      "source_group": "ug_catalog_2026_27",
+      "academic_year": "2026-27",
+      "overlap_topic": null,
+      "license_note": "WPI Copyright 2026; Undergraduate Catalog 2026-27; local non-commercial eval only"
+    },
+    {
+      "doc_id": "ug_humanities_arts_req",
+      "url": "https://wpi.cleancatalog.net/humanities-and-arts-requirement",
+      "source_group": "ug_catalog_2026_27",
+      "academic_year": "2026-27",
+      "overlap_topic": null,
+      "license_note": "WPI Copyright 2026; Undergraduate Catalog 2026-27; local non-commercial eval only"
+    },
+    {
+      "doc_id": "ug_social_science_req",
+      "url": "https://wpi.cleancatalog.net/the-social-science-requirement",
+      "source_group": "ug_catalog_2026_27",
+      "academic_year": "2026-27",
+      "overlap_topic": null,
+      "license_note": "WPI Copyright 2026; Undergraduate Catalog 2026-27; local non-commercial eval only"
+    },
+    {
+      "doc_id": "ug_wellness_pe_req",
+      "url": "https://wpi.cleancatalog.net/wellness-and-physical-education-requirement",
+      "source_group": "ug_catalog_2026_27",
+      "academic_year": "2026-27",
+      "overlap_topic": null,
+      "license_note": "WPI Copyright 2026; Undergraduate Catalog 2026-27; local non-commercial eval only"
+    },
+    {
+      "doc_id": "ug_oncampus_iqp",
+      "url": "https://wpi.cleancatalog.net/individually-sponsored-oncampus-iqp-programs",
+      "source_group": "ug_catalog_2026_27",
+      "academic_year": "2026-27",
+      "overlap_topic": null,
+      "license_note": "WPI Copyright 2026; Undergraduate Catalog 2026-27; local non-commercial eval only"
+    },
+    {
+      "doc_id": "ug_isrps",
+      "url": "https://wpi.cleancatalog.net/individually-sponsored-residential-projects-isrps",
+      "source_group": "ug_catalog_2026_27",
+      "academic_year": "2026-27",
+      "overlap_topic": null,
+      "license_note": "WPI Copyright 2026; Undergraduate Catalog 2026-27; local non-commercial eval only"
+    },
+    {
+      "doc_id": "ug_projects_research",
+      "url": "https://wpi.cleancatalog.net/projects-and-research",
+      "source_group": "ug_catalog_2026_27",
+      "academic_year": "2026-27",
+      "overlap_topic": null,
+      "license_note": "WPI Copyright 2026; Undergraduate Catalog 2026-27; local non-commercial eval only"
+    },
+    {
+      "doc_id": "ug_independent_study",
+      "url": "https://wpi.cleancatalog.net/independent-study-0",
+      "source_group": "ug_catalog_2026_27",
+      "academic_year": "2026-27",
+      "overlap_topic": null,
+      "license_note": "WPI Copyright 2026; Undergraduate Catalog 2026-27; local non-commercial eval only"
+    },
+    {
+      "doc_id": "ug_grading_policies",
+      "url": "https://wpi.cleancatalog.net/grading-policies",
+      "source_group": "ug_catalog_2026_27",
+      "academic_year": "2026-27",
+      "overlap_topic": "grading_system",
+      "license_note": "WPI Copyright 2026; Undergraduate Catalog 2026-27; local non-commercial eval only"
+    },
+    {
+      "doc_id": "ug_academic_standing",
+      "url": "https://wpi.cleancatalog.net/academic-standing",
+      "source_group": "ug_catalog_2026_27",
+      "academic_year": "2026-27",
+      "overlap_topic": "academic_standing",
+      "license_note": "WPI Copyright 2026; Undergraduate Catalog 2026-27; local non-commercial eval only"
+    },
+    {
+      "doc_id": "ug_academic_honesty",
+      "url": "https://wpi.cleancatalog.net/academic-honesty-policy",
+      "source_group": "ug_catalog_2026_27",
+      "academic_year": "2026-27",
+      "overlap_topic": "academic_integrity",
+      "license_note": "WPI Copyright 2026; Undergraduate Catalog 2026-27; local non-commercial eval only"
+    },
+    {
+      "doc_id": "ug_academic_advising",
+      "url": "https://wpi.cleancatalog.net/academic-advising",
+      "source_group": "ug_catalog_2026_27",
+      "academic_year": "2026-27",
+      "overlap_topic": null,
+      "license_note": "WPI Copyright 2026; Undergraduate Catalog 2026-27; local non-commercial eval only"
+    },
+    {
+      "doc_id": "ug_registration",
+      "url": "https://wpi.cleancatalog.net/registration",
+      "source_group": "ug_catalog_2026_27",
+      "academic_year": "2026-27",
+      "overlap_topic": null,
+      "license_note": "WPI Copyright 2026; Undergraduate Catalog 2026-27; local non-commercial eval only"
+    },
+    {
+      "doc_id": "ug_summer_session",
+      "url": "https://wpi.cleancatalog.net/summer-session-term-e",
+      "source_group": "ug_catalog_2026_27",
+      "academic_year": "2026-27",
+      "overlap_topic": null,
+      "license_note": "WPI Copyright 2026; Undergraduate Catalog 2026-27; local non-commercial eval only"
+    },
+    {
+      "doc_id": "ug_transfer_credits",
+      "url": "https://wpi.cleancatalog.net/transfer-credits",
+      "source_group": "ug_catalog_2026_27",
+      "academic_year": "2026-27",
+      "overlap_topic": "transfer_credit",
+      "license_note": "WPI Copyright 2026; Undergraduate Catalog 2026-27; local non-commercial eval only"
+    },
+    {
+      "doc_id": "ug_withdrawal_leave",
+      "url": "https://wpi.cleancatalog.net/official-withdrawal-or-leave-of-absence",
+      "source_group": "ug_catalog_2026_27",
+      "academic_year": "2026-27",
+      "overlap_topic": "withdrawal_leave",
+      "license_note": "WPI Copyright 2026; Undergraduate Catalog 2026-27; local non-commercial eval only"
+    },
+    {
+      "doc_id": "ug_return_from_leave",
+      "url": "https://wpi.cleancatalog.net/return-from-leave-of-absence",
+      "source_group": "ug_catalog_2026_27",
+      "academic_year": "2026-27",
+      "overlap_topic": "returning_from_leave",
+      "license_note": "WPI Copyright 2026; Undergraduate Catalog 2026-27; local non-commercial eval only"
+    },
+    {
+      "doc_id": "ug_graduation",
+      "url": "https://wpi.cleancatalog.net/graduation",
+      "source_group": "ug_catalog_2026_27",
+      "academic_year": "2026-27",
+      "overlap_topic": null,
+      "license_note": "WPI Copyright 2026; Undergraduate Catalog 2026-27; local non-commercial eval only"
+    },
+    {
+      "doc_id": "ug_graduation_honors",
+      "url": "https://wpi.cleancatalog.net/graduation-with-honors",
+      "source_group": "ug_catalog_2026_27",
+      "academic_year": "2026-27",
+      "overlap_topic": null,
+      "license_note": "WPI Copyright 2026; Undergraduate Catalog 2026-27; local non-commercial eval only"
+    },
+    {
+      "doc_id": "ug_commencement_policy",
+      "url": "https://wpi.cleancatalog.net/commencement-policy",
+      "source_group": "ug_catalog_2026_27",
+      "academic_year": "2026-27",
+      "overlap_topic": null,
+      "license_note": "WPI Copyright 2026; Undergraduate Catalog 2026-27; local non-commercial eval only"
+    },
+    {
+      "doc_id": "ug_admin_obligations_holds",
+      "url": "https://wpi.cleancatalog.net/administrative-obligations-and-holds",
+      "source_group": "ug_catalog_2026_27",
+      "academic_year": "2026-27",
+      "overlap_topic": null,
+      "license_note": "WPI Copyright 2026; Undergraduate Catalog 2026-27; local non-commercial eval only"
+    },
+    {
+      "doc_id": "ug_directory_info",
+      "url": "https://wpi.cleancatalog.net/directory-information-and-release-of-information",
+      "source_group": "ug_catalog_2026_27",
+      "academic_year": "2026-27",
+      "overlap_topic": "ferpa_directory_info",
+      "license_note": "WPI Copyright 2026; Undergraduate Catalog 2026-27; local non-commercial eval only"
+    },
+    {
+      "doc_id": "ug_records_audits",
+      "url": "https://wpi.cleancatalog.net/records-and-audits",
+      "source_group": "ug_catalog_2026_27",
+      "academic_year": "2026-27",
+      "overlap_topic": null,
+      "license_note": "WPI Copyright 2026; Undergraduate Catalog 2026-27; local non-commercial eval only"
+    },
+    {
+      "doc_id": "ug_designation_class_year",
+      "url": "https://wpi.cleancatalog.net/designation-of-class-year",
+      "source_group": "ug_catalog_2026_27",
+      "academic_year": "2026-27",
+      "overlap_topic": null,
+      "license_note": "WPI Copyright 2026; Undergraduate Catalog 2026-27; local non-commercial eval only"
+    },
+    {
+      "doc_id": "ug_designation_major",
+      "url": "https://wpi.cleancatalog.net/designation-of-major-area-of-study",
+      "source_group": "ug_catalog_2026_27",
+      "academic_year": "2026-27",
+      "overlap_topic": null,
+      "license_note": "WPI Copyright 2026; Undergraduate Catalog 2026-27; local non-commercial eval only"
+    },
+    {
+      "doc_id": "ug_parttime_students",
+      "url": "https://wpi.cleancatalog.net/parttime-degree-students",
+      "source_group": "ug_catalog_2026_27",
+      "academic_year": "2026-27",
+      "overlap_topic": null,
+      "license_note": "WPI Copyright 2026; Undergraduate Catalog 2026-27; local non-commercial eval only"
+    },
+    {
+      "doc_id": "ug_nondegree_students",
+      "url": "https://wpi.cleancatalog.net/nondegree-students",
+      "source_group": "ug_catalog_2026_27",
+      "academic_year": "2026-27",
+      "overlap_topic": null,
+      "license_note": "WPI Copyright 2026; Undergraduate Catalog 2026-27; local non-commercial eval only"
+    },
+    {
+      "doc_id": "ug_heccma_crossreg",
+      "url": "https://wpi.cleancatalog.net/heccma-course-crossregistration",
+      "source_group": "ug_catalog_2026_27",
+      "academic_year": "2026-27",
+      "overlap_topic": null,
+      "license_note": "WPI Copyright 2026; Undergraduate Catalog 2026-27; local non-commercial eval only"
+    },
+    {
+      "doc_id": "ug_student_exchanges",
+      "url": "https://wpi.cleancatalog.net/student-exchanges",
+      "source_group": "ug_catalog_2026_27",
+      "academic_year": "2026-27",
+      "overlap_topic": null,
+      "license_note": "WPI Copyright 2026; Undergraduate Catalog 2026-27; local non-commercial eval only"
+    },
+    {
+      "doc_id": "ug_cooperative_education",
+      "url": "https://wpi.cleancatalog.net/cooperative-education",
+      "source_group": "ug_catalog_2026_27",
+      "academic_year": "2026-27",
+      "overlap_topic": null,
+      "license_note": "WPI Copyright 2026; Undergraduate Catalog 2026-27; local non-commercial eval only"
+    },
+    {
+      "doc_id": "ug_engineering_dist_areas",
+      "url": "https://wpi.cleancatalog.net/courses-qualifying-for-engineering-distribution-areas",
+      "source_group": "ug_catalog_2026_27",
+      "academic_year": "2026-27",
+      "overlap_topic": null,
+      "license_note": "WPI Copyright 2026; Undergraduate Catalog 2026-27; local non-commercial eval only"
+    },
+    {
+      "doc_id": "ug_cs_major",
+      "url": "https://wpi.cleancatalog.net/computer-science/computer-science-major",
+      "source_group": "ug_catalog_2026_27_cs",
+      "academic_year": "2026-27",
+      "overlap_topic": null,
+      "license_note": "WPI Copyright 2026; Undergraduate Catalog 2026-27; local non-commercial eval only"
+    },
+    {
+      "doc_id": "ug_cs_major_cybersecurity",
+      "url": "https://wpi.cleancatalog.net/computer-science/computer-science-major-with-concentration-in-cybersecurity",
+      "source_group": "ug_catalog_2026_27_cs",
+      "academic_year": "2026-27",
+      "overlap_topic": null,
+      "license_note": "WPI Copyright 2026; Undergraduate Catalog 2026-27; local non-commercial eval only"
+    },
+    {
+      "doc_id": "ug_cs_minor",
+      "url": "https://wpi.cleancatalog.net/computer-science/computer-science-minor",
+      "source_group": "ug_catalog_2026_27_cs",
+      "academic_year": "2026-27",
+      "overlap_topic": null,
+      "license_note": "WPI Copyright 2026; Undergraduate Catalog 2026-27; local non-commercial eval only"
+    },
+    {
+      "doc_id": "grad_degree_cert_req",
+      "url": "https://wpi-grad.cleancatalog.net/degree-and-certificate-requirements",
+      "source_group": "grad_catalog_2026_27",
+      "academic_year": "2026-27",
+      "overlap_topic": null,
+      "license_note": "WPI Copyright 2026; Graduate Catalog 2026-27; local non-commercial eval only"
+    },
+    {
+      "doc_id": "grad_enrollment_registration",
+      "url": "https://wpi-grad.cleancatalog.net/enrollment-and-registration",
+      "source_group": "grad_catalog_2026_27",
+      "academic_year": "2026-27",
+      "overlap_topic": null,
+      "license_note": "WPI Copyright 2026; Graduate Catalog 2026-27; local non-commercial eval only"
+    },
+    {
+      "doc_id": "grad_grading_academic_standards",
+      "url": "https://wpi-grad.cleancatalog.net/grading-system-and-academic-standards",
+      "source_group": "grad_catalog_2026_27",
+      "academic_year": "2026-27",
+      "overlap_topic": "academic_standing_and_grading",
+      "license_note": "WPI Copyright 2026; Graduate Catalog 2026-27; local non-commercial eval only"
+    },
+    {
+      "doc_id": "grad_theses_dissertations",
+      "url": "https://wpi-grad.cleancatalog.net/theses-and-dissertations",
+      "source_group": "grad_catalog_2026_27",
+      "academic_year": "2026-27",
+      "overlap_topic": null,
+      "license_note": "WPI Copyright 2026; Graduate Catalog 2026-27; local non-commercial eval only"
+    },
+    {
+      "doc_id": "grad_notices",
+      "url": "https://wpi-grad.cleancatalog.net/notices",
+      "source_group": "grad_catalog_2026_27",
+      "academic_year": "2026-27",
+      "overlap_topic": null,
+      "license_note": "WPI Copyright 2026; Graduate Catalog 2026-27; local non-commercial eval only"
+    },
+    {
+      "doc_id": "grad_cs_bsms",
+      "url": "https://wpi-grad.cleancatalog.net/computer-science/bsms-in-computer-science",
+      "source_group": "grad_catalog_2026_27_cs",
+      "academic_year": "2026-27",
+      "overlap_topic": null,
+      "license_note": "WPI Copyright 2026; Graduate Catalog 2026-27; local non-commercial eval only"
+    },
+    {
+      "doc_id": "grad_cs_bsmcs",
+      "url": "https://wpi-grad.cleancatalog.net/computer-science/bsmcs-in-computer-science",
+      "source_group": "grad_catalog_2026_27_cs",
+      "academic_year": "2026-27",
+      "overlap_topic": null,
+      "license_note": "WPI Copyright 2026; Graduate Catalog 2026-27; local non-commercial eval only"
+    },
+    {
+      "doc_id": "grad_cs_ms",
+      "url": "https://wpi-grad.cleancatalog.net/computer-science/ms-in-computer-science",
+      "source_group": "grad_catalog_2026_27_cs",
+      "academic_year": "2026-27",
+      "overlap_topic": null,
+      "license_note": "WPI Copyright 2026; Graduate Catalog 2026-27; local non-commercial eval only"
+    },
+    {
+      "doc_id": "grad_cs_ms_security",
+      "url": "https://wpi-grad.cleancatalog.net/computer-science/ms-in-computer-science-specializing-in-computer-security",
+      "source_group": "grad_catalog_2026_27_cs",
+      "academic_year": "2026-27",
+      "overlap_topic": null,
+      "license_note": "WPI Copyright 2026; Graduate Catalog 2026-27; local non-commercial eval only"
+    },
+    {
+      "doc_id": "grad_cs_mcs",
+      "url": "https://wpi-grad.cleancatalog.net/computer-science/master-of-computer-science",
+      "source_group": "grad_catalog_2026_27_cs",
+      "academic_year": "2026-27",
+      "overlap_topic": null,
+      "license_note": "WPI Copyright 2026; Graduate Catalog 2026-27; local non-commercial eval only"
+    },
+    {
+      "doc_id": "grad_cs_phd",
+      "url": "https://wpi-grad.cleancatalog.net/computer-science/phd-in-computer-science",
+      "source_group": "grad_catalog_2026_27_cs",
+      "academic_year": "2026-27",
+      "overlap_topic": null,
+      "license_note": "WPI Copyright 2026; Graduate Catalog 2026-27; local non-commercial eval only"
+    },
+    {
+      "doc_id": "grad_cs_cert",
+      "url": "https://wpi-grad.cleancatalog.net/computer-science/certificate-in-computer-science",
+      "source_group": "grad_catalog_2026_27_cs",
+      "academic_year": "2026-27",
+      "overlap_topic": null,
+      "license_note": "WPI Copyright 2026; Graduate Catalog 2026-27; local non-commercial eval only"
+    },
+    {
+      "doc_id": "grad_cs_cert_secure_prog",
+      "url": "https://wpi-grad.cleancatalog.net/computer-science/graduate-certificate-in-secure-programming",
+      "source_group": "grad_catalog_2026_27_cs",
+      "academic_year": "2026-27",
+      "overlap_topic": null,
+      "license_note": "WPI Copyright 2026; Graduate Catalog 2026-27; local non-commercial eval only"
+    }
+  ]
+}
