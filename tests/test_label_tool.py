@@ -92,6 +92,8 @@ def test_label_tool_http_flow_create_edit_delete_and_validate(tmp_path: Path) ->
         assert status == 200
         assert span["group"] == 0
         assert span["doc_id"] == "doc_a"
+        assert span["slice_preview"] == "All widgets must be painted cobalt blue before inspection."
+        stored_span = {k: span[k] for k in ("doc_id", "char_start", "char_end", "text_hash", "group")}
 
         # 3. Invalid save is rejected and does not modify questions.jsonl
         bad_entry = {
@@ -101,7 +103,7 @@ def test_label_tool_http_flow_create_edit_delete_and_validate(tmp_path: Path) ->
             "split": "dev",
             "category": "unanswerable_near_miss",
             "reference_answer": "Cobalt blue.",
-            "gold_spans": [span],
+            "gold_spans": [stored_span],
             "notes": "",
         }
         status, err = req_json("POST", "/api/entries", bad_entry)
@@ -125,6 +127,74 @@ def test_label_tool_http_flow_create_edit_delete_and_validate(tmp_path: Path) ->
         status, res = req_json("DELETE", "/api/entries/q-1")
         assert status == 200
         assert res["counts"]["total"] == 0
+    finally:
+        server.shutdown()
+        server.server_close()
+        thread.join(timeout=5)
+
+
+def test_label_tool_round_trip_special_characters_and_newlines(tmp_path: Path) -> None:
+    """Browser-highlighted spans with newlines, blank lines, tables, curly quotes, and non-ASCII round-trip exactly."""
+    processed_dir = tmp_path / "processed"
+    dataset_path = tmp_path / "dataset" / "questions.jsonl"
+    manifest_path = tmp_path / "manifest.json"
+    processed_dir.mkdir(parents=True)
+    dataset_path.parent.mkdir(parents=True)
+    dataset_path.write_text("", encoding="utf-8")
+
+    rich_doc = (
+        "# Café Policy — Section §1\n\n"
+        "A student’s “primary” widget must pass review.\n\n"
+        "Item # | Title | Units\n"
+        "WD 101 | Café Widget Design | 1/3\n"
+        "WD 202 | Advanced Résumé Widgets | 2/3\n"
+    )
+    (processed_dir / "doc_rich.txt").write_bytes(rich_doc.encode("utf-8"))
+    manifest = {
+        "normalizer_version": "1.0.1",
+        "documents": [
+            {
+                "doc_id": "doc_rich",
+                "title": "Café Policy",
+                "word_count": len(rich_doc.split()),
+                "academic_year": "2026-27",
+                "sha256_normalized": _sha256(rich_doc),
+            }
+        ],
+    }
+    manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
+    store = LabelStore(dataset_path=dataset_path, processed_dir=processed_dir, manifest_path=manifest_path)
+
+    server = make_server(store, host="127.0.0.1", port=0)
+    port = server.server_address[1]
+    thread = threading.Thread(target=server.serve_forever, daemon=True)
+    thread.start()
+    base = f"http://127.0.0.1:{port}"
+
+    selections = [
+        # Newlines + blank line + curly quotes/apostrophes
+        "# Café Policy — Section §1\n\nA student’s “primary” widget must pass review.",
+        # Browser CRLF selection over pipe-delimited table rows + non-ASCII
+        "Item # | Title | Units\r\nWD 101 | Café Widget Design | 1/3\r\nWD 202 | Advanced Résumé Widgets | 2/3",
+    ]
+
+    try:
+        for sel in selections:
+            req = urllib.request.Request(
+                base + "/api/span",
+                data=json.dumps({"doc_id": "doc_rich", "span": sel, "group": 0}).encode("utf-8"),
+                method="POST",
+                headers={"Content-Type": "application/json"},
+            )
+            with urllib.request.urlopen(req, timeout=5) as resp:
+                assert resp.status == 200
+                data = json.loads(resp.read().decode("utf-8"))
+
+            expected = sel.replace("\r\n", "\n")
+            sliced = rich_doc[data["char_start"] : data["char_end"]]
+            assert sliced == expected
+            assert data["slice_preview"] == expected
+            assert data["text_hash"] == _sha256(expected)
     finally:
         server.shutdown()
         server.server_close()

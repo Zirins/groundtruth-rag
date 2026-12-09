@@ -260,11 +260,19 @@ function renderSpans() {{
     box.innerHTML = '<div style="font-size:12px;color:#6b7280;margin-top:4px;">No spans added yet.</div>';
     return;
   }}
-  box.innerHTML = currentSpans.map((s, idx) => `
-    <div class="span-chip">
-      <span>g=${{s.group}} | ${{s.doc_id}}[${{s.char_start}}:${{s.char_end}}] | ${{s.text_hash.slice(0,12)}}...</span>
-      <button type="button" class="secondary" onclick="removeSpan(${{idx}})">Remove</button>
-    </div>`).join('');
+  box.innerHTML = currentSpans.map((s, idx) => {{
+    const preview = s.slice_preview
+      ? `<pre style="margin:4px 0 0 0;white-space:pre-wrap;font-size:11px;color:#111827;background:#fff;padding:4px;border:1px solid #e5e7eb;border-radius:3px;">${{s.slice_preview.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}}</pre>`
+      : '';
+    return `
+    <div class="span-chip" style="flex-direction:column;align-items:stretch;">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <span>g=${{s.group}} | ${{s.doc_id}}[${{s.char_start}}:${{s.char_end}}] | ${{s.text_hash.slice(0,12)}}...</span>
+        <button type="button" class="secondary" onclick="removeSpan(${{idx}})">Remove</button>
+      </div>
+      ${{preview}}
+    </div>`;
+  }}).join('');
 }}
 
 window.removeSpan = function(idx) {{
@@ -375,7 +383,9 @@ document.getElementById('entryForm').addEventListener('submit', async (ev) => {{
     split: document.getElementById('split').value,
     category: document.getElementById('category').value,
     reference_answer: document.getElementById('refAnswer').value.trim(),
-    gold_spans: currentSpans,
+    gold_spans: currentSpans.map(({{ doc_id, char_start, char_end, text_hash, group }}) => ({{
+      doc_id, char_start, char_end, text_hash, group
+    }})),
     notes: document.getElementById('notes').value.trim()
   }};
   const url = editingId ? '/api/entries/' + encodeURIComponent(editingId) : '/api/entries';
@@ -473,16 +483,22 @@ def make_server(
             if path == "/api/span":
                 try:
                     data = self._read_json()
+                    doc_id = str(data.get("doc_id", ""))
                     entry = find_gold_span(
-                        str(data.get("doc_id", "")),
+                        doc_id,
                         str(data.get("span", "")),
                         processed_dir=store.processed_dir,
                         group=int(data.get("group", 0)),
                     )
+                    doc_text = store.get_doc_text(doc_id)
+                    c_start = int(entry["char_start"])
+                    c_end = int(entry["char_end"])
+                    response_payload = dict(entry)
+                    response_payload["slice_preview"] = doc_text[c_start:c_end]
                 except (FileNotFoundError, ValueError, TypeError, json.JSONDecodeError) as exc:
                     self._send_json(HTTPStatus.BAD_REQUEST, {"error": str(exc)})
                     return
-                self._send_json(HTTPStatus.OK, entry)
+                self._send_json(HTTPStatus.OK, response_payload)
                 return
             if path == "/api/entries":
                 try:
