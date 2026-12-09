@@ -1,0 +1,48 @@
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.Python
+build/
+dist/
+
+# Virtual environments
+.venv/
+venv/
+ENV/
+
+# Test and lint caches
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Model caches (local embedding / reranker weights)
+.cache/
+.hf_cache/
+models/
+*.bin
+*.safetensors
+*.pt
+*.onnx
+
+# Corpus raw and processed files (local only; commit manifest & scripts instead)
+data/raw/
+data/processed/
+
+# LLM response cache (local experiment cache)
+.llm_cache/
+
+# IDE and OS folders
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
