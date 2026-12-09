@@ -27,6 +27,21 @@
 - **Why:** Prevents contradictory answers caused by mixing policy rules across academic years.
 - **Alternative:** Scraping all archived catalogs and pages regardless of year.
 
+### 6. Plain SQL schema init script (`app/db/schema.sql`) with `psycopg` instead of SQLAlchemy + Alembic
+- **What:** Define `documents`, `index_configs`, and `chunks` (with `pgvector` and stored `tsvector`) in an idempotent `app/db/schema.sql` applied directly via `psycopg`.
+- **Why:** The schema has only three tables; plain SQL makes pgvector operators (`<=>`), HNSW/GIN indexes, and generated `tsvector` columns explicit, readable, and easy to defend in interviews without ORM/migration boilerplate.
+- **Alternative:** SQLAlchemy ORM + Alembic migrations, which adds abstraction overhead for a small, stable research schema.
+
+### 7. Local open-source embedding model: `BAAI/bge-small-en-v1.5` (384-dim, MIT license)
+- **What:** Pin `BAAI/bge-small-en-v1.5` via `sentence-transformers` (384 dimensions, cosine-normalized embeddings, BGE query prefix `"Represent this sentence for searching relevant passages: "`), auto-selecting CUDA when available and falling back to CPU otherwise.
+- **Why:** `BAAI/bge-small-en-v1.5` (~33M parameters, ~130 MB) is a strong, well-benchmarked open-source English retrieval model on MTEB that runs completely locally with zero API spend, embeds ~1,000 chunks in seconds on CPU (and sub-second on GPU), and keeps pgvector storage compact at 384 dimensions. Pinning this exact model ID ensures every retrieval experiment is reproducible and never silently swaps embedding spaces.
+- **Alternative:** Larger models (`BAAI/bge-base-en-v1.5` at 768-dim, slower on CPU) or hosted API embeddings (adds cost and sends corpus text off-machine).
+
+### 8. Retrieval-hit span coverage rule (`span_overlap_threshold = 0.8`)
+- **What:** A retrieved chunk covers a gold span if `doc_id` matches and the chunk either fully contains `[char_start, char_end)` or overlaps at least `span_overlap_threshold` (default `0.8`, configurable in `PipelineConfig`) of the span's character length; a query is a hit iff every span of at least one `group` is covered.
+- **Why:** Strict 100% containment penalizes chunkers unfairly when a boundary clips a few trailing characters of a long gold span, while 80% overlap prevents false hits from tiny incidental overlaps.
+- **Alternative:** Exact 100% containment only (too brittle across chunk boundary sweeps) or any >0 overlap (too permissive).
+
 ---
 
 ## Requirements for later steps
