@@ -38,7 +38,7 @@ class SentenceTransformerEmbedder:
         self.batch_size = batch_size
         self.device = device or ("cuda" if torch.cuda.is_available() else "cpu")
         self._model = SentenceTransformer(model_id, device=self.device)
-        dim = self._model.get_sentence_embedding_dimension()
+        dim = self._model.get_embedding_dimension()
         if dim is None:
             raise ValueError(f"Could not determine embedding dimension for {model_id!r}")
         self.dim = int(dim)
