@@ -6,7 +6,7 @@ import os
 from pathlib import Path
 from typing import Any
 
-DEFAULT_DATABASE_URL = "postgresql://groundtruth:groundtruth_dev@localhost:5432/groundtruth"
+DEFAULT_DATABASE_URL = "postgresql://groundtruth:groundtruth_dev@localhost:5433/groundtruth"
 SCHEMA_PATH = Path(__file__).resolve().parent / "schema.sql"
 
 
@@ -16,11 +16,14 @@ def get_database_url() -> str:
 
 
 def connect_db(database_url: str | None = None) -> Any:
-    """Open a psycopg connection with pgvector registered."""
+    """Open a psycopg connection, ensuring pgvector extension is enabled and registered."""
     import psycopg
     from pgvector.psycopg import register_vector
 
     conn = psycopg.connect(database_url or get_database_url())
+    with conn.cursor() as cur:
+        cur.execute("CREATE EXTENSION IF NOT EXISTS vector")
+    conn.commit()
     register_vector(conn)
     return conn
 
