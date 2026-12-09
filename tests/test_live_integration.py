@@ -11,7 +11,7 @@ import pytest
 from app.config import PipelineConfig
 from app.db.connection import connect_db
 from app.ingestion.embedder import SentenceTransformerEmbedder
-from app.retrieval.vector import retrieve_vector
+from app.retrieval import retrieve
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
 MANIFEST_PATH = ROOT_DIR / "data" / "manifest.json"
@@ -53,11 +53,18 @@ def test_live_db_offsets_and_manifest_hashes_match_processed_files() -> None:
 
 @pytest.mark.live
 @pytest.mark.parametrize("chunker", ["fixed", "heading"])
-def test_live_self_retrieval_smoke(chunker: str) -> None:
+@pytest.mark.parametrize("mode", ["dense", "fulltext", "hybrid"])
+def test_live_self_retrieval_smoke(chunker: str, mode: str) -> None:
     """Self-retrieval smoke test: a sentence from a chunk should retrieve that chunk (or overlap)."""
-    cfg = PipelineConfig(chunker=chunker, chunk_size=512, chunk_overlap=64, top_k=10)
+    cfg = PipelineConfig(
+        chunker=chunker,
+        chunk_size=512,
+        chunk_overlap=64,
+        top_k=10,
+        retrieval_mode=mode,
+    )
     idx_id = cfg.index_config_id()
-    embedder = SentenceTransformerEmbedder(model_id=cfg.embedding_model)
+    embedder = SentenceTransformerEmbedder(model_id=cfg.embedding_model) if mode != "fulltext" else None
 
     with connect_db() as conn:
         with conn.cursor() as cur:
@@ -82,8 +89,8 @@ def test_live_self_retrieval_smoke(chunker: str) -> None:
         for _cid, doc_id, c_start, c_end, text in sample:
             query = _extract_query_sentence(text)
             assert query is not None
-            q_vec = embedder.embed_query(query)
-            retrieved = retrieve_vector(conn, q_vec, cfg)
+            q_vec = embedder.embed_query(query) if embedder is not None else None
+            retrieved = retrieve(conn, query, q_vec, cfg)
             for k in (1, 5, 10):
                 matched = any(
                     r.doc_id == doc_id and min(c_end, r.char_end) > max(c_start, r.char_start)
@@ -93,7 +100,7 @@ def test_live_self_retrieval_smoke(chunker: str) -> None:
                     hits[k] += 1
 
         print(
-            f"\n[smoke:{chunker}] n={len(sample)} "
+            f"\n[smoke:{chunker}:{mode}] n={len(sample)} "
             f"hit@1={hits[1]}/{len(sample)} ({hits[1]/len(sample):.1%}) "
             f"hit@5={hits[5]}/{len(sample)} ({hits[5]/len(sample):.1%}) "
             f"hit@10={hits[10]}/{len(sample)} ({hits[10]/len(sample):.1%})"
